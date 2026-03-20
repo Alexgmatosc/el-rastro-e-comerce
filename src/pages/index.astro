@@ -1,0 +1,56 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "../components/home/Hero.astro";
+import CategoryBento from "../components/home/CategoryBento.astro";
+import ProductCard from "../components/home/ProductCard.astro";
+
+const featuredProducts = [
+	{
+		id: "vestido-laguna",
+		name: "Vestido Laguna",
+		price: 129,
+		category: "Vestidos",
+		image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=900",
+	},
+	{
+		id: "camisa-arenal",
+		name: "Camisa Arenal",
+		price: 89,
+		category: "Camisas",
+		image: "https://images.unsplash.com/photo-1598033129183-c4f50c7176c8?auto=format&fit=crop&q=80&w=900",
+	},
+	{
+		id: "pantalon-bruma",
+		name: "Pantalon Bruma",
+		price: 99,
+		category: "Pantalones",
+		image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=900",
+	},
+	{
+		id: "top-marea",
+		name: "Top Marea",
+		price: 69,
+		category: "Tops",
+		image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&q=80&w=900",
+	},
+];
+---
+
+<MainLayout title="Linen & Loom | Home">
+	<Hero />
+	<CategoryBento />
+
+	<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-32">
+		<div class="flex flex-col md:flex-row justify-between items-end mb-16 space-y-6 md:space-y-0">
+			<div class="space-y-4">
+				<span class="text-xs font-bold uppercase tracking-[0.3em] text-sage">Destacados</span>
+				<h2 class="text-4xl md:text-6xl font-display font-light tracking-tight leading-tight">Nuestros Favoritos</h2>
+			</div>
+			<p class="text-sm text-ink/40 uppercase tracking-widest">({featuredProducts.length} Productos)</p>
+		</div>
+
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
+			{featuredProducts.map((product) => <ProductCard product={product} />)}
+		</div>
+	</section>
+</MainLayout>

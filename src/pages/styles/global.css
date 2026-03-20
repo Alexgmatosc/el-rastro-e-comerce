@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+	--color-sage: #94a187;
+	--color-ink: #1e1f1d;
+	--color-cream: #f5f2ed;
+}
+
+body {
+	font-family: "DM Sans", "Inter", "Segoe UI", sans-serif;
+	color: var(--color-ink);
+}
+
+.font-display {
+	font-family: "Cormorant Garamond", "Times New Roman", serif;
+}
+
+.bg-cream {
+	background-color: var(--color-cream);
+}
+
+.bg-sage {
+	background-color: var(--color-sage);
+}
+
+.text-sage {
+	color: var(--color-sage);
+}
+
+.text-ink {
+	color: var(--color-ink);
+}
+
+.border-sage {
+	border-color: var(--color-sage);
+}
+
+.text-ink\/80 {
+	color: color-mix(in srgb, var(--color-ink) 80%, transparent);
+}
+
+.text-ink\/60 {
+	color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+}
+
+.text-ink\/40 {
+	color: color-mix(in srgb, var(--color-ink) 40%, transparent);
+}
+
+.text-ink\/20 {
+	color: color-mix(in srgb, var(--color-ink) 20%, transparent);
+}
+
+.hover\:text-sage:hover {
+	color: var(--color-sage);
+}
+
+.hover\:bg-sage:hover {
+	background-color: var(--color-sage);
+}
+
+.hover\:border-sage:hover {
+	border-color: var(--color-sage);
+}

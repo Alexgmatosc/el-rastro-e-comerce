@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error-dim": "#67040d",
+                        "surface-variant": "#e1e3dd",
+                        "surface-tint": "#4f635a",
+                        "on-error-container": "#6e0a12",
+                        "outline-variant": "#b0b3ad",
+                        "inverse-surface": "#0d0f0d",
+                        "primary-fixed-dim": "#c3dace",
+                        "secondary-container": "#f4dfcb",
+                        "surface-container-high": "#e8e9e3",
+                        "inverse-primary": "#e8fff3",
+                        "on-primary-fixed": "#30433b",
+                        "secondary-fixed-dim": "#e5d1be",
+                        "on-tertiary": "#fff8f1",
+                        "surface-container-highest": "#e1e3dd",
+                        "surface-container-low": "#f4f4ef",
+                        "primary-container": "#d1e8dc",
+                        "tertiary-container": "#f4eadc",
+                        "tertiary-fixed-dim": "#e5dbce",
+                        "surface": "#faf9f5",
+                        "on-secondary-container": "#5e4f40",
+                        "on-primary-fixed-variant": "#4c6057",
+                        "on-secondary-fixed-variant": "#68594a",
+                        "on-background": "#30332f",
+                        "on-primary-container": "#42564d",
+                        "primary-fixed": "#d1e8dc",
+                        "tertiary-dim": "#595248",
+                        "on-secondary-fixed": "#4a3d2f",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#655e54",
+                        "surface-bright": "#faf9f5",
+                        "on-primary": "#e8fef2",
+                        "on-tertiary-container": "#5c564c",
+                        "on-surface-variant": "#5d605b",
+                        "surface-container": "#eeeee9",
+                        "primary": "#4f635a",
+                        "inverse-on-surface": "#9d9d9a",
+                        "tertiary-fixed": "#f4eadc",
+                        "error": "#a83836",
+                        "on-tertiary-fixed-variant": "#676056",
+                        "on-secondary": "#fff7f3",
+                        "secondary-fixed": "#f4dfcb",
+                        "error-container": "#fa746f",
+                        "secondary": "#6c5c4d",
+                        "on-surface": "#30332f",
+                        "surface-dim": "#d9dbd4",
+                        "secondary-dim": "#5f5142",
+                        "background": "#faf9f5",
+                        "primary-dim": "#43574f",
+                        "on-tertiary-fixed": "#4a443a",
+                        "outline": "#797b76",
+                        "on-error": "#fff7f6"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf9f5;
+            color: #30332f;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full flex justify-between items-center px-8 py-6 max-w-screen-2xl mx-auto bg-surface/60 backdrop-blur-md dark:bg-stone-900/60 z-50">
+<div class="text-2xl font-light tracking-tighter text-on-surface dark:text-on-surface-variant">Linen &amp; Loom</div>
+<nav class="hidden md:flex space-x-12">
+<a class="text-on-surface/70 dark:text-on-surface-variant/70 hover:text-primary transition-colors label-md uppercase tracking-widest font-inter" href="#">Shop</a>
+<a class="text-on-surface/70 dark:text-on-surface-variant/70 hover:text-primary transition-colors label-md uppercase tracking-widest font-inter" href="#">Collections</a>
+<a class="text-on-surface/70 dark:text-on-surface-variant/70 hover:text-primary transition-colors label-md uppercase tracking-widest font-inter" href="#">About</a>
+</nav>
+<div class="flex items-center space-x-6">
+<button class="hover:scale-105 transition-transform duration-300 text-primary dark:text-primary-container">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="hover:scale-105 transition-transform duration-300 text-primary dark:text-primary-container">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+<button class="hover:scale-105 transition-transform duration-300 text-primary dark:text-primary-container relative">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-primary text-[10px] text-on-primary w-4 h-4 rounded-full flex items-center justify-center">2</span>
+</button>
+</div>
+</header>
+<main class="pt-32 pb-20 px-8 max-w-7xl mx-auto">
+<!-- Header Section -->
+<div class="mb-16">
+<h1 class="text-5xl font-extrabold tracking-tight mb-4">Your Shopping Bag</h1>
+<p class="text-on-surface-variant font-body">Items are reserved for 30 minutes</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+<!-- Left Section: Cart Items -->
+<div class="lg:col-span-8 space-y-12">
+<!-- Item 1 -->
+<div class="flex flex-col md:flex-row gap-8 pb-12 border-b border-outline-variant/10">
+<div class="w-full md:w-48 aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden">
+<img alt="Linen Shirt" class="w-full h-full object-cover mix-blend-multiply opacity-90" data-alt="Premium organic linen shirt in sand color" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHNdkEZI_r3mb0rTomdC5WcBfsQPYKwpf9Qx01MlvPVJFL2xbm5jadmCprueL_urvMN5h_CxCqvaSJG2f8_jDAV7tOeQ8jPdQZxRn8Qta7CYPGjmrUy4SI6WCWwMKrqM_BttxiX48zahDQNNs4ACEQ-0IZUSuxYXdd0hBNul2T9ET06FGQBB2rfXEUzBYFpkzFbc1-mEr3Kmg7nTjJFffWwmtVtrAhUbFjvYw9jEKDx062J5lkkX77EcPW7aXhNedfoNYvBz_rojWt"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-2xl font-semibold tracking-tight">Classic Linen Shirt</h3>
+<p class="text-xl font-medium">$124.00</p>
+</div>
+<p class="text-on-surface-variant label-md uppercase tracking-widest mb-6">Sand • Medium</p>
+<div class="flex items-center space-x-4">
+<div class="flex items-center bg-surface-container-low rounded-full px-4 py-2">
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="mx-6 font-medium">1</span>
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-6 flex space-x-6">
+<button class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-base">favorite</span> Save for later
+                            </button>
+<button class="text-sm font-medium text-on-surface-variant hover:text-error transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-base">delete</span> Remove
+                            </button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex flex-col md:flex-row gap-8 pb-12 border-b border-outline-variant/10">
+<div class="w-full md:w-48 aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden">
+<img alt="Linen Trousers" class="w-full h-full object-cover mix-blend-multiply opacity-90" data-alt="Relaxed fit linen trousers in forest green" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD-Oa--H0FP8gOD0tUtZVfMPhzD5kDDPAMk_1cpjaPoyAfQ2FuQpO2WMFcRrIQCXOwW-kuiCYO52NtcsziBBSBxQQZhqTPbCw95x9PdnunmFvX4mzmhuCGmT6GlHzO9Y9o0HD7wnplBawqaeZo3WKhf1dDMt5zerTnw5Hdh4rd-wli_tZRJbbcT1q1tGXPBfs434wi90lb1UfKu1YTxtA1RfyMNSGYTPHi6a0oM_pfE5hkJ36DJv8P3HZodf9UkRK1SKZQhyj2xIh6"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-2xl font-semibold tracking-tight">Everyday Trousers</h3>
+<p class="text-xl font-medium">$158.00</p>
+</div>
+<p class="text-on-surface-variant label-md uppercase tracking-widest mb-6">Forest • 32</p>
+<div class="flex items-center space-x-4">
+<div class="flex items-center bg-surface-container-low rounded-full px-4 py-2">
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="mx-6 font-medium">1</span>
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-6 flex space-x-6">
+<button class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-base">favorite</span> Save for later
+                            </button>
+<button class="text-sm font-medium text-on-surface-variant hover:text-error transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-base">delete</span> Remove
+                            </button>
+</div>
+</div>
+</div>
+<!-- Editorial Callout / Trust Builder -->
+<div class="bg-surface-container-low p-10 rounded-xl mt-12">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="text-center md:text-left">
+<span class="material-symbols-outlined text-primary mb-3">eco</span>
+<h4 class="font-bold text-sm mb-1 uppercase tracking-widest">Sustainable</h4>
+<p class="text-xs text-on-surface-variant">100% Organic certified European linen.</p>
+</div>
+<div class="text-center md:text-left">
+<span class="material-symbols-outlined text-primary mb-3">local_shipping</span>
+<h4 class="font-bold text-sm mb-1 uppercase tracking-widest">Carbon Neutral</h4>
+<p class="text-xs text-on-surface-variant">Shipping offsets included in every order.</p>
+</div>
+<div class="text-center md:text-left">
+<span class="material-symbols-outlined text-primary mb-3">verified</span>
+<h4 class="font-bold text-sm mb-1 uppercase tracking-widest">Warranty</h4>
+<p class="text-xs text-on-surface-variant">Lifetime repair guarantee on all seams.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Section: Order Summary -->
+<div class="lg:col-span-4 sticky top-32">
+<div class="bg-surface-container-lowest p-10 rounded-xl shadow-[0_20px_50px_rgba(79,99,90,0.08)]">
+<h2 class="text-2xl font-bold tracking-tight mb-8">Order Summary</h2>
+<div class="space-y-6 mb-8 pb-8 border-b border-outline-variant/10">
+<div class="flex justify-between text-on-surface-variant">
+<span class="font-body">Subtotal</span>
+<span class="font-medium text-on-surface">$282.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span class="font-body">Estimated Shipping</span>
+<span class="font-medium text-on-surface">$0.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span class="font-body">Tax</span>
+<span class="font-medium text-on-surface">$23.50</span>
+</div>
+</div>
+<div class="flex justify-between mb-10 items-end">
+<div>
+<span class="text-xs uppercase tracking-widest font-bold text-on-surface-variant">Total</span>
+<p class="text-3xl font-extrabold tracking-tighter">$305.50</p>
+</div>
+<p class="text-[10px] text-on-surface-variant italic mb-1">or 4 payments of $76.38</p>
+</div>
+<div class="space-y-4">
+<button class="w-full bg-primary text-on-primary py-5 rounded-full font-semibold hover:scale-[1.02] active:scale-95 transition-all duration-300 shadow-lg shadow-primary/20">
+                            Proceed to Checkout
+                        </button>
+<div class="relative py-4 flex items-center justify-center">
+<span class="absolute h-px w-full bg-outline-variant/10"></span>
+<span class="relative bg-surface-container-lowest px-4 text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Express Checkout</span>
+</div>
+<button class="w-full bg-[#ffc439] text-[#111] py-4 rounded-full font-bold flex items-center justify-center hover:opacity-90 transition-opacity">
+                            PayPal
+                        </button>
+</div>
+<div class="mt-8 pt-8">
+<label class="block text-xs uppercase tracking-widest font-bold text-on-surface-variant mb-3" for="promo">Promo Code</label>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-container-high border-none rounded-full px-6 py-3 text-sm focus:ring-1 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" id="promo" placeholder="Enter code" type="text"/>
+<button class="px-6 py-3 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold uppercase tracking-widest hover:opacity-80 transition-opacity">Apply</button>
+</div>
+</div>
+<div class="mt-8 flex items-center justify-center space-x-4 opacity-40">
+<span class="material-symbols-outlined text-xl">payments</span>
+<span class="material-symbols-outlined text-xl">account_balance_wallet</span>
+<span class="material-symbols-outlined text-xl">shopping_cart_checkout</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full px-12 py-16 grid grid-cols-1 md:grid-cols-4 gap-12 bg-surface-container-low dark:bg-stone-950 rounded-t-[3rem] mt-20">
+<div class="md:col-span-1">
+<div class="text-lg font-medium tracking-widest text-on-surface mb-6 uppercase">Linen &amp; Loom</div>
+<p class="text-sm font-inter text-on-surface-variant leading-relaxed">Crafting timeless garments from the Earth's finest fibers. Sustainable by nature, comfortable by design.</p>
+</div>
+<div>
+<h4 class="text-xs uppercase tracking-widest font-manrope font-bold mb-6">Collection</h4>
+<ul class="space-y-4">
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Women</a></li>
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Men</a></li>
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a></li>
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">New Arrivals</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-xs uppercase tracking-widest font-manrope font-bold mb-6">Support</h4>
+<ul class="space-y-4">
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping</a></li>
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Returns</a></li>
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Sizing Guide</a></li>
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-xs uppercase tracking-widest font-manrope font-bold mb-6">Legal</h4>
+<ul class="space-y-4">
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Cookies</a></li>
+</ul>
+<div class="mt-12 text-xs font-inter text-on-surface-variant opacity-60">
+                © 2024 Linen &amp; Loom. Crafted for comfort.
+            </div>
+</div>
+</footer>
+</body></html>

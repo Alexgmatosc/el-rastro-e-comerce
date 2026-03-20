@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#6e0a12",
+              "surface": "#faf9f5",
+              "inverse-surface": "#0d0f0d",
+              "surface-dim": "#d9dbd4",
+              "on-primary": "#e8fef2",
+              "secondary-fixed": "#f4dfcb",
+              "on-primary-fixed": "#30433b",
+              "outline": "#797b76",
+              "on-surface": "#30332f",
+              "background": "#faf9f5",
+              "error-dim": "#67040d",
+              "error": "#a83836",
+              "on-secondary": "#fff7f3",
+              "secondary-dim": "#5f5142",
+              "surface-variant": "#e1e3dd",
+              "on-secondary-container": "#5e4f40",
+              "tertiary-dim": "#595248",
+              "surface-container-high": "#e8e9e3",
+              "on-tertiary": "#fff8f1",
+              "on-secondary-fixed": "#4a3d2f",
+              "primary-fixed-dim": "#c3dace",
+              "on-tertiary-fixed-variant": "#676056",
+              "on-primary-container": "#42564d",
+              "surface-bright": "#faf9f5",
+              "tertiary-fixed": "#f4eadc",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed-dim": "#e5d1be",
+              "surface-container-low": "#f4f4ef",
+              "inverse-on-surface": "#9d9d9a",
+              "tertiary": "#655e54",
+              "primary-fixed": "#d1e8dc",
+              "on-tertiary-fixed": "#4a443a",
+              "on-surface-variant": "#5d605b",
+              "secondary-container": "#f4dfcb",
+              "on-background": "#30332f",
+              "on-error": "#fff7f6",
+              "on-secondary-fixed-variant": "#68594a",
+              "on-tertiary-container": "#5c564c",
+              "primary": "#4f635a",
+              "tertiary-fixed-dim": "#e5dbce",
+              "error-container": "#fa746f",
+              "primary-container": "#d1e8dc",
+              "surface-tint": "#4f635a",
+              "on-primary-fixed-variant": "#4c6057",
+              "surface-container": "#eeeee9",
+              "surface-container-highest": "#e1e3dd",
+              "primary-dim": "#43574f",
+              "outline-variant": "#b0b3ad",
+              "inverse-primary": "#e8fff3",
+              "tertiary-container": "#f4eadc",
+              "secondary": "#6c5c4d"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf9f5;
+            color: #30332f;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-md dark:bg-neutral-900/60 transition-all duration-300">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-full font-['Manrope'] tracking-tight">
+<div class="flex items-center gap-8">
+<a class="text-2xl font-bold tracking-tighter text-[#4f635a] dark:text-[#d1e8dc]" href="#">Linen &amp; Loom</a>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-[#4f635a] dark:text-[#d1e8dc] font-semibold border-b-2 border-[#4f635a] pb-1 hover:scale-105 transition-transform duration-300" href="#">Shop</a>
+<a class="text-[#4f635a]/70 dark:text-[#d1e8dc]/70 hover:text-[#4f635a] hover:scale-105 transition-transform duration-300" href="#">Collections</a>
+<a class="text-[#4f635a]/70 dark:text-[#d1e8dc]/70 hover:text-[#4f635a] hover:scale-105 transition-transform duration-300" href="#">About</a>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<button class="text-[#4f635a] dark:text-[#d1e8dc] hover:scale-105 transition-all duration-300 ease-in-out p-1">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="text-[#4f635a] dark:text-[#d1e8dc] hover:scale-105 transition-all duration-300 ease-in-out p-1 relative">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<button class="text-[#4f635a] dark:text-[#d1e8dc] hover:scale-105 transition-all duration-300 ease-in-out p-1">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative h-[921px] flex items-center px-8 md:px-16 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Linen lifestyle" class="w-full h-full object-cover" data-alt="Soft linen bedding and clothing in warm morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjXdCSUrAZmWtqEIycX68aYbV1296are-vp35eIzb390A8XRea6Bjy0YMKwR18lRIlCtME21RtfHEFIF5kvw8e13d8Rs16SlJj7idHo8NY39GVCRKQuDWthwCUju0ovWdeeUrOVspuf6VVSWE96LZQYeEN33lEGgrAS0dx_1mzy4DGl8kOMPoD3C3I6HwQkU3jCz_6g96Avnbsy-0YF7I0Y2YbZ7ZdDcKSrkEQTtvNRNeBntK6m3BhLh52wS9BQaLEslTQR13uYa_d"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface/40 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-2xl">
+<span class="label-md uppercase tracking-widest text-primary font-semibold mb-4 block">Estética Atemporal</span>
+<h1 class="text-display-lg font-headline font-extrabold text-on-surface tracking-tighter leading-tight mb-6 text-5xl md:text-7xl">
+                    Comodidad en <br/> Cada Hilo
+                </h1>
+<p class="text-lg text-on-surface-variant font-body mb-10 max-w-md">
+                    Descubre la suavidad del lino lavado a la piedra y la lana orgánica. Diseñado para respirar, hecho para durar.
+                </p>
+<div class="flex gap-4">
+<a class="bg-primary text-on-primary px-10 py-4 rounded-full font-semibold hover:scale-105 transition-all duration-300 shadow-lg shadow-primary/10" href="#">
+                        Explorar Colección
+                    </a>
+<a class="bg-surface-container-low text-on-surface px-10 py-4 rounded-full font-semibold hover:bg-surface-container-high transition-all duration-300" href="#">
+                        Ver Lookbook
+                    </a>
+</div>
+</div>
+</section>
+<!-- Featured Categories (Editorial Bento) -->
+<section class="py-24 px-8 md:px-16">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[600px]">
+<div class="md:col-span-7 relative group overflow-hidden rounded-xl">
+<img alt="Nuevas Llegadas" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Minimalist collection of linen shirts hanging on a wooden rack" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFhvNXon-ZcZE3QIK7VNdFBn3f6gMAilLEiQB2ZcWBro--Y1gA5sYTLjo1gUjRXZYmE8mHAOgc6Uo05y6OB_p9V37-eLhjfnBvVQI6FqEuQBkG7dH3mgn6zKU6qQt2OFyCHoobYNscHk-gOaf_cIc8-Z0mqc37dUlDxyoNHcqhaowNNiY3OnLftPM6x2BiWxaxzCee_hJrvoowsiUDl-uJdfQYbdzoJWhe-wDSdIHG2dLzmQNZmIrjWfp-59Cz3mAOGLF78gNB9ykS"/>
+<div class="absolute inset-0 bg-black/10 transition-opacity group-hover:bg-black/20"></div>
+<div class="absolute bottom-10 left-10 text-white">
+<h3 class="text-3xl font-headline font-bold mb-2">Nuevas Llegadas</h3>
+<p class="font-body opacity-90 mb-4">Esenciales para el día a día.</p>
+<a class="inline-flex items-center gap-2 font-semibold border-b border-white/60 pb-1 hover:border-white transition-all" href="#">Ver Más</a>
+</div>
+</div>
+<div class="md:col-span-5 relative group overflow-hidden rounded-xl">
+<img alt="Esenciales de Verano" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Soft neutral toned summer clothes folded on a wooden table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWbAt1DazWKu19k1zz3vS5wGgTMJjKeefcAfWMKXWLuZsE7uspFIqfLRC89xuj4C_1m4SV2x1wVAD_i9vnmR8HMJP24frFRISeTNPmMCj1G3CcUEPin7weQKr4kBzyQs7qtfItk5VbeHsNjtGzUNIYGhaQ-0LFxiPn5B3idIAJz00MlX4uSRQhMreXFk_KJA5tZzxeyiBcEAJn8l9OGKrdeohrkquzjhqu2P2T-H6L_z1JmEC2FEz9nbmOHVD1iityqhJUEtG6vwld"/>
+<div class="absolute inset-0 bg-secondary/10 transition-opacity group-hover:bg-secondary/20"></div>
+<div class="absolute bottom-10 left-10 text-white">
+<h3 class="text-3xl font-headline font-bold mb-2 text-on-secondary">Esenciales de Verano</h3>
+<a class="inline-flex items-center gap-2 font-semibold border-b border-white/60 pb-1 hover:border-white transition-all" href="#">Explorar</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Nuestros Favoritos (Product Grid) -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex justify-between items-end mb-16">
+<div>
+<h2 class="text-4xl font-headline font-bold text-on-surface mb-2">Nuestros Favoritos</h2>
+<p class="text-on-surface-variant font-body">Las piezas más queridas por nuestra comunidad.</p>
+</div>
+<a class="text-primary font-semibold hover:underline hidden md:block" href="#">Ver todos los productos</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+<!-- Product Card 1 -->
+<div class="group">
+<div class="relative aspect-[3/4] overflow-hidden rounded-lg bg-surface-container mb-6">
+<img alt="Camisa Lino" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Classic white linen button-down shirt on a mannequin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsd8n5OObmMBi652WQeMbyIGjrD45CPTel9JGcYY_epvVvy-e6g8OpFaUP4EtVfdECMvL0AqFUlWpP9Hyjpr3VmliELgNv_E6WJFi1ZQHtvnS3nnvgYybg0su1Ie9GX7INwALZe7EiOLL_IvHdIOTnAx153-RAmPaHLIkXhmpTqrhLstGG29cyikX9YDHy_hLlINHQa29AnncdjttkvEvaPN9DbL_ZlarB-QWED1QIJfu-ECG7qWWMtE8bgu7432YeTIRur1bLQB72"/>
+<button class="absolute top-4 right-4 w-10 h-10 bg-surface/80 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface" data-icon="favorite">favorite</span>
+</button>
+</div>
+<h4 class="font-headline font-semibold text-lg mb-1">Camisa Oversize Lino</h4>
+<p class="text-on-surface-variant text-sm mb-2 font-body">Blanco Hueso</p>
+<p class="font-bold text-primary font-body">€85.00</p>
+</div>
+<!-- Product Card 2 -->
+<div class="group">
+<div class="relative aspect-[3/4] overflow-hidden rounded-lg bg-surface-container mb-6">
+<img alt="Pantalón Lana" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Soft beige knit sweater folded neatly" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkzRqSo9bFJxwNgqRp1gBPAD2S_KcHlf3DY2sxfLjHLFpH5WGyMhiJdw0GSvl50Q7IYUGQ77P0jcp43bAWzOl4K1rUp-jqA6RcfVWpX1mfV7yIIXcNNVSSKzp0gh0chdeCjOnI9HAGnS10PiffZrnxP5k7zyBUvIJCGUmvtNQ2Sm-zaOFAL_ONultEv8ClvMaiQ_Hr-gQODA1TDE3JQeYZAkZW0EJwFaHT2-3qBAXJOdESkbpp9UStX7fFPn7zMakjUpqlY34Jl4bz"/>
+<button class="absolute top-4 right-4 w-10 h-10 bg-surface/80 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface" data-icon="favorite">favorite</span>
+</button>
+</div>
+<h4 class="font-headline font-semibold text-lg mb-1">Jersey de Lana Suave</h4>
+<p class="text-on-surface-variant text-sm mb-2 font-body">Arena</p>
+<p class="font-bold text-primary font-body">€120.00</p>
+</div>
+<!-- Product Card 3 -->
+<div class="group">
+<div class="relative aspect-[3/4] overflow-hidden rounded-lg bg-surface-container mb-6">
+<img alt="Vestido Lino" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Forest green linen dress hanging in a bright room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvcSJkhS60YXPVYHMbEZkL3pwa2DMJ4Atie7WJXFkvGx_yJmdP1olltmzpsmscvRnVPDhzb0GlJkHaCRiKpXMOJaYdtKZteJSlIOqSnowH7RmW22ma_rb1qsh-Vf8yEvpjVzDI5YPLMQJmV9u6TEX8juKKP1raiQQyePza5mRJ4MBEvAy6bB3CbulLpT7RmaILrPYe5HDtGiWlQILNmn3PR37pNeYeiVgo9ELeK48MRhZi7zPI3lh0gO0xS0sANk1yPp6BLtTs--ZG"/>
+<button class="absolute top-4 right-4 w-10 h-10 bg-surface/80 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface" data-icon="favorite">favorite</span>
+</button>
+</div>
+<h4 class="font-headline font-semibold text-lg mb-1">Vestido Midi Lino</h4>
+<p class="text-on-surface-variant text-sm mb-2 font-body">Verde Musgo</p>
+<p class="font-bold text-primary font-body">€145.00</p>
+</div>
+<!-- Product Card 4 -->
+<div class="group">
+<div class="relative aspect-[3/4] overflow-hidden rounded-lg bg-surface-container mb-6">
+<img alt="Shorts Lino" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Lightweight tan linen trousers against a white wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnJgYfysg66JEFROQkkKlZiR9mKZSmoRyhkFgQUdIyuRF0hKsuZaar58b7fdtv6CK1szjJYHFhDnAqYjZP5cW64QXIc7dhOzNu5WXDj5qn1z7vwY06EgOrf0kmZt42VM0IX6mQUXPeTDTz7v--ZVLIWPmvMVESKQi0l3Giupk_mpQO-0mUOB1GlMI7iCsjTYgKOOI4dkEDVfubJiUEKi28HLWaqFfjzjamggSnJBSJUq4vhCS9qEBWaETLXubQGB_ifbvz1gAkH3X4"/>
+<button class="absolute top-4 right-4 w-10 h-10 bg-surface/80 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface" data-icon="favorite">favorite</span>
+</button>
+</div>
+<h4 class="font-headline font-semibold text-lg mb-1">Pantalón Relaxed</h4>
+<p class="text-on-surface-variant text-sm mb-2 font-body">Tierra</p>
+<p class="font-bold text-primary font-body">€95.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Brand Philosophy -->
+<section class="py-32 bg-surface">
+<div class="max-w-4xl mx-auto px-8 text-center">
+<div class="flex justify-center mb-8">
+<span class="material-symbols-outlined text-primary text-5xl" data-icon="eco">eco</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-headline font-bold text-on-surface mb-8 tracking-tight">Ética y Estética en Armonía</h2>
+<p class="text-xl text-on-surface-variant font-body leading-relaxed mb-10 italic">
+                    "Creemos que el lujo real no es excesivo; es consciente. Seleccionamos cuidadosamente fibras naturales que respetan la tierra y proporcionan una textura inigualable a tu piel. Cada prenda es un tributo a la artesanía lenta y duradera."
+                </p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div>
+<p class="font-headline font-bold text-primary text-2xl mb-1">100%</p>
+<p class="text-sm uppercase tracking-widest font-label opacity-70">Orgánico</p>
+</div>
+<div>
+<p class="font-headline font-bold text-primary text-2xl mb-1">Local</p>
+<p class="text-sm uppercase tracking-widest font-label opacity-70">Producción</p>
+</div>
+<div>
+<p class="font-headline font-bold text-primary text-2xl mb-1">Zero</p>
+<p class="text-sm uppercase tracking-widest font-label opacity-70">Plásticos</p>
+</div>
+<div>
+<p class="font-headline font-bold text-primary text-2xl mb-1">Life</p>
+<p class="text-sm uppercase tracking-widest font-label opacity-70">Garantía</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Lookbook Gallery -->
+<section class="py-24 px-8 md:px-16 bg-surface-container-low overflow-hidden">
+<div class="mb-16">
+<h2 class="text-4xl font-headline font-bold text-on-surface text-center mb-4">El Lookbook</h2>
+<div class="w-24 h-1 bg-primary mx-auto"></div>
+</div>
+<div class="flex gap-6 overflow-x-auto pb-8 snap-x no-scrollbar">
+<div class="flex-none w-[300px] md:w-[450px] snap-center rounded-xl overflow-hidden aspect-[4/5] relative group">
+<img alt="Look 1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A person wearing a flowing linen dress walking on a beach at dusk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8V52c1M-Tuc9Cu1x-3_75I-anGPXat8rOnomcTjQMNhDMnAwK7nvDZbUzLsCE-PJZqCn1etHoILqQn1bODf9uDNwGdrWnhJPZC5Ny4MpI7vG_fKyAbVem6cbtWHsRXGyUgtNWaHdx85ZoMCRAC3YuYtkaUk7rZ9Rh0ynmEeTlFMmCf7830nGtmVxXu25G46PHTY-m3KxIWkaS2gloIatcBVy_n8z5PvwxvNubxRdExp3DG8vTuhezq8CPQJ2hvAf3a9MrYKMIZzCb"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+</div>
+<div class="flex-none w-[300px] md:w-[450px] snap-center rounded-xl overflow-hidden aspect-[4/5] relative group scale-95 opacity-80 transition-all hover:scale-100 hover:opacity-100">
+<img alt="Look 2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Fashion portrait of a woman in minimalist clothing standing against a white wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3tRhj83rHftCypdhHiBKkpE4Z8zGGIDbc03iRGOSyqiOiQSW3QfcPWehChvwvi41JS5pitgYtV2MkLup1X731RyU9pOmcTmfgWgmNzaANjJVsk1co2M7ekK8OSicRbVI2V1r3SFsDqqgQ1NcrmdhS8-xkIhqEldup5gNV_XV8GwW_UY1NrZZAsRp23VCVg-2l2waq25Ys47jUf9BQl48qrwJNicAHUkvEIsYvTooVtgZAlhcNO96H3o0vNAbSpdVUUvE-klZikHyI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+</div>
+<div class="flex-none w-[300px] md:w-[450px] snap-center rounded-xl overflow-hidden aspect-[4/5] relative group scale-95 opacity-80 transition-all hover:scale-100 hover:opacity-100">
+<img alt="Look 3" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Lifestyle shot of natural fabric textures layered together" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQKx3gQY3mqtQ8aLRkmIPtlPzmL26lj3XGG8W3YNapW1z2FNSl0QhlcE8REHoxiRlku7YpCg1H5wkTDV9KDa4Tf_QIM5GbfU8l3kzHtsrIBCQCK7aN9JuHCX0LcqA_s1vn4lKgvqyO0VvvFJH2WyS2nJHRaZpdi68GfB3Rb5071CRRwcZGaWQIGs_rSq1tohbcVbDMJqjQ0heRzaDpIkSypTCVPTABp7vgorhFoWEaWbWUBxmPPDO1bqOdmtvGvamI54oStwl3rqC8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+</div>
+<div class="flex-none w-[300px] md:w-[450px] snap-center rounded-xl overflow-hidden aspect-[4/5] relative group scale-95 opacity-80 transition-all hover:scale-100 hover:opacity-100">
+<img alt="Look 4" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Close up of a linen sleeve detail in soft sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN8nag6stgOzxyiKqeqTzPtx9JiwGS0aa_FPQ_J1nrrssf6FPQbZWwRgYWUoDLNPpGwlOieUeU-ojh-9GoZrn-v3ePMVGnG9M1gULzv8zFmKgz8Xcn0LHtGYswbrMd7FkMcbqkHfmQgwwluLsXvmDnwC1UgpMwtzi3vLLJLX8zpNOCyEogmpPc-00vmeCu0dKr5cd4oTtIYCalDg2dXiqhazXFUj3s4UTO_MQTq6g9suQxggas3UdSKDQ45RKQpAd_r27A49UHJCYm"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#f4f4ef] dark:bg-neutral-800 w-full py-12">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 px-12 max-w-7xl mx-auto font-['Inter'] text-sm tracking-wide">
+<div>
+<h2 class="text-lg font-bold text-[#4f635a] dark:text-[#d1e8dc] uppercase tracking-widest mb-6">Linen &amp; Loom</h2>
+<p class="text-[#4f635a]/60 dark:text-[#d1e8dc]/60 leading-relaxed max-w-xs">
+                    Curando la naturaleza para el hogar y el cuerpo. Calidad artesanal desde 2024.
+                </p>
+</div>
+<div>
+<h4 class="font-bold text-[#4f635a] mb-6">Shop</h4>
+<ul class="space-y-4">
+<li><a class="text-[#4f635a]/60 hover:text-[#4f635a] transition-colors duration-200" href="#">New Arrivals</a></li>
+<li><a class="text-[#4f635a]/60 hover:text-[#4f635a] transition-colors duration-200" href="#">Linen Sets</a></li>
+<li><a class="text-[#4f635a]/60 hover:text-[#4f635a] transition-colors duration-200" href="#">Wool Collection</a></li>
+<li><a class="text-[#4f635a]/60 hover:text-[#4f635a] transition-colors duration-200" href="#">Home Textile</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-[#4f635a] mb-6">Information</h4>
+<ul class="space-y-4">
+<li><a class="text-[#4f635a]/60 hover:text-[#4f635a] transition-colors duration-200" href="#">Support</a></li>
+<li><a class="text-[#4f635a]/60 hover:text-[#4f635a] transition-colors duration-200" href="#">Privacy Policy</a></li>
+<li><a class="text-[#4f635a]/60 hover:text-[#4f635a] transition-colors duration-200" href="#">Shipping &amp; Returns</a></li>
+<li><a class="text-[#4f635a]/60 hover:text-[#4f635a] transition-colors duration-200" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-[#4f635a] mb-6">Newsletter</h4>
+<p class="text-[#4f635a]/60 mb-4">Únete a nuestra lista para recibir noticias exclusivas.</p>
+<div class="flex gap-2">
+<input class="bg-surface-container-lowest border-none rounded-full px-4 py-2 w-full focus:ring-1 focus:ring-primary/20" placeholder="Email" type="email"/>
+<button class="bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-12 pt-8 border-t border-[#4f635a]/10 px-12 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-[#4f635a]/60 text-xs">© 2024 Linen &amp; Loom. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-[#4f635a]/60 hover:text-[#4f635a] transition-opacity" href="#"><span class="material-symbols-outlined" data-icon="share">share</span></a>
+<a class="text-[#4f635a]/60 hover:text-[#4f635a] transition-opacity" href="#"><span class="material-symbols-outlined" data-icon="public">public</span></a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,46 @@
+---
+interface CollectionItem {
+  slug: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  seasonTag: string;
+  productCount: number;
+}
+
+interface Props {
+  item: CollectionItem;
+}
+
+const { item } = Astro.props;
+---
+
+<article class="group border border-black/5 bg-white overflow-hidden">
+  <a href={`/collections/${item.slug}`} class="block">
+    <div class="relative aspect-4/5 overflow-hidden bg-cream">
+      <img
+        src={item.image}
+        alt={item.title}
+        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        referrerpolicy="no-referrer"
+      />
+      <div class="absolute inset-0 bg-linear-to-t from-black/35 via-black/5 to-transparent"></div>
+      <div class="absolute left-6 top-6 inline-flex items-center bg-white/90 backdrop-blur px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-ink">
+        {item.seasonTag}
+      </div>
+      <div class="absolute left-6 bottom-6 right-6 text-white space-y-2">
+        <p class="text-[10px] font-bold uppercase tracking-widest opacity-90">{item.subtitle}</p>
+        <h2 class="text-3xl font-display font-light leading-none">{item.title}</h2>
+      </div>
+    </div>
+
+    <div class="p-6 md:p-8 space-y-4">
+      <p class="text-sm text-ink/60 leading-relaxed">{item.description}</p>
+      <div class="flex items-center justify-between pt-2 border-t border-black/5">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-ink/40">{item.productCount} Productos</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-sage group-hover:tracking-[0.2em] transition-all">Explorar</span>
+      </div>
+    </div>
+  </a>
+</article>

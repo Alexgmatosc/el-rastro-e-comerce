@@ -1,0 +1,87 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import CollectionHero from "../components/collections/CollectionHero.astro";
+import CollectionCard from "../components/collections/CollectionCard.astro";
+
+const collections = [
+  {
+    slug: "verano-costero",
+    title: "Verano Costero",
+    subtitle: "Texturas ligeras",
+    description:
+      "Prendas frescas y fluidas para dias largos junto al mar, en tonos arena, marfil y salvia.",
+    image:
+      "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&q=80&w=1200",
+    seasonTag: "Primavera / Verano",
+    productCount: 18,
+  },
+  {
+    slug: "ciudad-natural",
+    title: "Ciudad Natural",
+    subtitle: "Siluetas urbanas",
+    description:
+      "Capas versatiles y cortes limpios para una rutina de ciudad con materiales nobles y transpirables.",
+    image:
+      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1200",
+    seasonTag: "Todo el ano",
+    productCount: 24,
+  },
+  {
+    slug: "rito-lento",
+    title: "Rito Lento",
+    subtitle: "Comodidad refinada",
+    description:
+      "Conjunto de esenciales suaves para descanso y movimiento: piezas pensadas para bajar el ritmo.",
+    image:
+      "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&q=80&w=1200",
+    seasonTag: "Daily Wear",
+    productCount: 12,
+  },
+  {
+    slug: "atelier-lino",
+    title: "Atelier Lino",
+    subtitle: "Edicion premium",
+    description:
+      "Una curaduria limitada con acabados artesanales, patronaje limpio y una caida impecable.",
+    image:
+      "https://images.unsplash.com/photo-1598033129183-c4f50c7176c8?auto=format&fit=crop&q=80&w=1200",
+    seasonTag: "Edicion limitada",
+    productCount: 9,
+  },
+];
+---
+
+<MainLayout title="Linen & Loom | Colecciones">
+  <CollectionHero />
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 space-y-12">
+    <div class="flex flex-col md:flex-row justify-between md:items-end gap-6">
+      <div class="space-y-3">
+        <span class="text-xs font-bold uppercase tracking-[0.3em] text-sage">Seleccionadas</span>
+        <h2 class="text-4xl md:text-6xl font-display font-light tracking-tight leading-tight">Explora por Historia</h2>
+      </div>
+      <p class="text-sm text-ink/40 uppercase tracking-widest">{collections.length} Colecciones Activas</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+      {collections.map((item) => <CollectionCard item={item} />)}
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 md:pb-32">
+    <div class="rounded-2xl bg-ink text-white p-8 md:p-12 lg:p-16 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+      <div class="space-y-3">
+        <p class="text-[10px] uppercase tracking-[0.35em] text-white/60">Materia Prima</p>
+        <p class="text-3xl md:text-4xl font-display font-light">100% fibras naturales</p>
+      </div>
+      <div class="space-y-3">
+        <p class="text-[10px] uppercase tracking-[0.35em] text-white/60">Proceso</p>
+        <p class="text-3xl md:text-4xl font-display font-light">Series pequenas y controladas</p>
+      </div>
+      <div class="space-y-3">
+        <p class="text-[10px] uppercase tracking-[0.35em] text-white/60">Durabilidad</p>
+        <p class="text-3xl md:text-4xl font-display font-light">Diseno atemporal, uso prolongado</p>
+      </div>
+    </div>
+  </section>
+</MainLayout>

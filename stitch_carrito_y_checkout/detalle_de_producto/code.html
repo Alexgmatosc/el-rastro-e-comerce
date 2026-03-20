@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-dim": "#67040d",
+              "surface-variant": "#e1e3dd",
+              "surface-tint": "#4f635a",
+              "on-error-container": "#6e0a12",
+              "outline-variant": "#b0b3ad",
+              "inverse-surface": "#0d0f0d",
+              "primary-fixed-dim": "#c3dace",
+              "secondary-container": "#f4dfcb",
+              "surface-container-high": "#e8e9e3",
+              "inverse-primary": "#e8fff3",
+              "on-primary-fixed": "#30433b",
+              "secondary-fixed-dim": "#e5d1be",
+              "on-tertiary": "#fff8f1",
+              "surface-container-highest": "#e1e3dd",
+              "surface-container-low": "#f4f4ef",
+              "primary-container": "#d1e8dc",
+              "tertiary-container": "#f4eadc",
+              "tertiary-fixed-dim": "#e5dbce",
+              "surface": "#faf9f5",
+              "on-secondary-container": "#5e4f40",
+              "on-primary-fixed-variant": "#4c6057",
+              "on-secondary-fixed-variant": "#68594a",
+              "on-background": "#30332f",
+              "on-primary-container": "#42564d",
+              "primary-fixed": "#d1e8dc",
+              "tertiary-dim": "#595248",
+              "on-secondary-fixed": "#4a3d2f",
+              "surface-container-lowest": "#ffffff",
+              "tertiary": "#655e54",
+              "surface-bright": "#faf9f5",
+              "on-primary": "#e8fef2",
+              "on-tertiary-container": "#5c564c",
+              "on-surface-variant": "#5d605b",
+              "surface-container": "#eeeee9",
+              "primary": "#4f635a",
+              "inverse-on-surface": "#9d9d9a",
+              "tertiary-fixed": "#f4eadc",
+              "error": "#a83836",
+              "on-tertiary-fixed-variant": "#676056",
+              "on-secondary": "#fff7f3",
+              "secondary-fixed": "#f4dfcb",
+              "error-container": "#fa746f",
+              "secondary": "#6c5c4d",
+              "on-surface": "#30332f",
+              "surface-dim": "#d9dbd4",
+              "secondary-dim": "#5f5142",
+              "background": "#faf9f5",
+              "primary-dim": "#43574f",
+              "on-tertiary-fixed": "#4a443a",
+              "outline": "#797b76",
+              "on-error": "#fff7f6"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full flex justify-between items-center px-8 py-6 max-w-screen-2xl mx-auto bg-surface/60 backdrop-blur-md dark:bg-stone-900/60 z-50">
+<div class="text-2xl font-light tracking-tighter text-on-surface dark:text-on-surface-variant">Linen &amp; Loom</div>
+<div class="hidden md:flex items-center gap-12">
+<a class="text-primary font-semibold border-b-2 border-primary/20 pb-1 label-md uppercase tracking-widest font-inter" href="#">Shop</a>
+<a class="text-on-surface/70 dark:text-on-surface-variant/70 hover:text-primary transition-colors label-md uppercase tracking-widest font-inter" href="#">Collections</a>
+<a class="text-on-surface/70 dark:text-on-surface-variant/70 hover:text-primary transition-colors label-md uppercase tracking-widest font-inter" href="#">About</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary dark:text-primary-container">search</span>
+</button>
+<button class="hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary dark:text-primary-container">person</span>
+</button>
+<button class="hover:scale-105 transition-transform duration-300 relative">
+<span class="material-symbols-outlined text-primary dark:text-primary-container">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-primary text-[10px] text-on-primary w-4 h-4 rounded-full flex items-center justify-center">2</span>
+</button>
+</div>
+</nav>
+<main class="pt-24 lg:pt-0 min-h-screen">
+<div class="flex flex-col lg:flex-row min-h-screen">
+<!-- Left: Scrollable Gallery -->
+<section class="lg:w-3/5 h-[614px] lg:h-screen lg:sticky lg:top-0 overflow-y-auto hide-scrollbar space-y-4 p-4 lg:p-8">
+<div class="aspect-[4/5] w-full bg-surface-container-low rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up of soft cream knit wool sweater texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1TE9ikAJzBXEa7htkn0ud0Gz03FdDU8HzGY-Ai0WECRePXgYAqDYBx3xpZf2ab0K37-iP6liUAgRdqF402lVIlRFDrn1SCFW22fT6L0qm5ejJ51Av5JqV53FTYpijEwe2yQT8lctW5fbi0h-38FnZ4GSl3VU7v4e4wVB_KI-7edyaJqB7202WtjzYYaH8AFv520FJ7B5IM9x9hUD7Lu5UntkbxE--V-dcnpMGnRzOzZbhjZymob-xIDbJ9sk7xX4x6Hs4T3ALXNns"/>
+</div>
+<div class="aspect-[4/5] w-full bg-surface-container-low rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Full body shot of model wearing soft lanolin sweater" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7zgTcmkGuX7ldOd-A45iaGPHkwjJnstA5d7EOsXtdrY2JxeanaeS5jAQOSzYNln8840wogKkTD8_PGbeVdUleAuxVD7DLLuZ1xgfPqRW6t2Sy_tVbjymgkPXQeHZnvMNQRlknnu3IorY5qKF7zkppMhVucpgRgxUWmbcJDP8CzxWY5eNuIrIBYaoY_uexPFF5ULpNhwNkrl4PlhG2OG-GxXMluymuWthhl7AbLQI-53wVYBKZTc1LmDRV0MvdOszO8l7Etgd6W0tU"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="aspect-square bg-surface-container-low rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Macro detail of sweater sleeve cuff" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWPpWqn2im6XbDnGlT-F0rGEGHtVNSZvQE9QlB5FEMp9Yk1liJL0N40xJRihzOdGoyqtSajGkJuBprSKJT4H8CUD4d8AKvX_auD_nrAbquM0CP58ZgF8Vte9xvWFGLKcaQVjJOMseNUm2FsfKUVVuOhWQkY9r65eVPtZ20082a6kRnc_hAwmOKPHaHjiODrBqdLPOfyDVVZT2VtXn-dc4XCC6yhfcZh1qsDiow9y_B7HcbQUk0dFVx7m9GnW-0zdUYTN5KFsPqJvu9"/>
+</div>
+<div class="aspect-square bg-surface-container-low rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Sweater folded neatly on linen sheets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2J366hYpE-mZCTPOEHdpnx1xR36BU6QF3v8ijoUwcVp0Z5B4dsrdR7BS9nCzth-g_qqb5djVHjV6K3CkLDrwlpO2YfoXokLK3KBBiPtGEMoSwZRDPUTJI71pgWq_r5dYdXAum2axeDUmVays3NW9Q3JzQg2yN_smG92BdN7OaaeTMz6UPoRzRkTbSXC6g_E-cO12wTlxZD9dswYWVnvHgvnUkLdbzm6uYUdNTXDkVi210pEO9lNEond8lsKXAtIkJwxPgzZ_-g0Da"/>
+</div>
+</div>
+</section>
+<!-- Right: Product Info -->
+<section class="lg:w-2/5 p-8 lg:p-16 lg:pt-32 flex flex-col gap-12">
+<header>
+<div class="flex items-center gap-2 mb-4">
+<span class="label-md uppercase tracking-widest text-on-surface-variant/60 font-inter">Essentials</span>
+<div class="h-[1px] w-8 bg-outline-variant/30"></div>
+<span class="label-md uppercase tracking-widest text-on-surface-variant/60 font-inter">Ethically Sourced</span>
+</div>
+<h1 class="text-4xl lg:text-5xl font-headline font-light tracking-tight text-on-surface mb-4">Soft Lanolin Sweater</h1>
+<div class="text-2xl font-body text-primary">$85.00</div>
+</header>
+<!-- Color Selection -->
+<div class="space-y-4">
+<label class="label-md uppercase tracking-widest font-inter text-on-surface-variant">Color: <span class="text-on-surface font-semibold">Oatmeal</span></label>
+<div class="flex gap-3">
+<button aria-label="Oatmeal" class="w-10 h-10 rounded-full bg-[#f5f5f0] ring-2 ring-primary ring-offset-2 transition-transform hover:scale-110 active:scale-95"></button>
+<button aria-label="Sage" class="w-10 h-10 rounded-full bg-[#dce1de] ring-1 ring-outline-variant/20 transition-transform hover:scale-110 active:scale-95"></button>
+<button aria-label="Dusty Rose" class="w-10 h-10 rounded-full bg-[#e8d7cf] ring-1 ring-outline-variant/20 transition-transform hover:scale-110 active:scale-95"></button>
+<button aria-label="Charcoal" class="w-10 h-10 rounded-full bg-[#2c2c2c] ring-1 ring-outline-variant/20 transition-transform hover:scale-110 active:scale-95"></button>
+</div>
+</div>
+<!-- Size Selection -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="label-md uppercase tracking-widest font-inter text-on-surface-variant">Select Size</label>
+<button class="text-xs underline text-on-surface-variant hover:text-primary transition-colors">Size Guide</button>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="px-8 py-3 rounded-full border border-outline-variant/30 text-sm hover:border-primary hover:text-primary transition-all">XS</button>
+<button class="px-8 py-3 rounded-full border border-primary text-primary bg-primary-container/20 text-sm font-semibold transition-all">S</button>
+<button class="px-8 py-3 rounded-full border border-outline-variant/30 text-sm hover:border-primary hover:text-primary transition-all">M</button>
+<button class="px-8 py-3 rounded-full border border-outline-variant/30 text-sm hover:border-primary hover:text-primary transition-all">L</button>
+<button class="px-8 py-3 rounded-full border border-outline-variant/30 text-sm hover:border-primary hover:text-primary transition-all text-outline-variant/50 cursor-not-allowed">XL</button>
+</div>
+</div>
+<!-- CTA -->
+<div class="pt-4 flex flex-col gap-4">
+<button class="w-full bg-primary text-on-primary py-5 rounded-full font-headline font-semibold text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-primary/10">
+                        Add to Bag
+                    </button>
+<button class="w-full flex items-center justify-center gap-2 py-4 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">favorite</span>
+<span class="text-sm font-medium">Add to Wishlist</span>
+</button>
+</div>
+<!-- Details & Care -->
+<div class="border-t border-outline-variant/20 pt-8 space-y-6">
+<details class="group cursor-pointer">
+<summary class="flex justify-between items-center list-none">
+<span class="label-md uppercase tracking-widest font-inter font-semibold">Details &amp; Composition</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-4 text-on-surface-variant leading-relaxed text-sm">
+                            Crafted from 100% organic linen and ultra-fine lanolin wool. This hybrid knit offers the breathability of linen with the thermal-regulating properties of high-grade wool. Designed for a relaxed, editorial fit that drapes naturally.
+                        </div>
+</details>
+<details class="group cursor-pointer">
+<summary class="flex justify-between items-center list-none">
+<span class="label-md uppercase tracking-widest font-inter font-semibold">Care Instructions</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-4 text-on-surface-variant leading-relaxed text-sm">
+                            Hand wash cold with a gentle pH-neutral detergent. Reshape while damp and lay flat to dry in the shade. Do not tumble dry or bleach. Light steam if necessary.
+                        </div>
+</details>
+<details class="group cursor-pointer">
+<summary class="flex justify-between items-center list-none">
+<span class="label-md uppercase tracking-widest font-inter font-semibold">Shipping &amp; Returns</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-4 text-on-surface-variant leading-relaxed text-sm">
+                            Free carbon-neutral shipping on orders over $150. Returns accepted within 30 days for unworn items in original packaging.
+                        </div>
+</details>
+</div>
+</section>
+</div>
+<!-- Related Products Section -->
+<section class="max-w-screen-2xl mx-auto px-8 py-24 bg-surface-container-low rounded-t-xl lg:rounded-t-xl">
+<div class="flex justify-between items-end mb-12">
+<div>
+<span class="label-md uppercase tracking-widest text-primary font-inter mb-2 block">Complete the Look</span>
+<h2 class="text-3xl font-headline font-light">You May Also Like</h2>
+</div>
+<button class="text-on-surface border-b border-on-surface pb-1 hover:text-primary hover:border-primary transition-colors text-sm font-medium">Shop All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Related Item 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-lg overflow-hidden mb-4 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Wide leg linen trousers in sand color" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaioBm6ag3rb8K6iZy8hxyj5CUaDyE7woG0sSnQitqtN_THPJiYC9K8xnB1CL208Oml1iqgxb0nM928HVKe1_aLyl_u08KoYG9DzQFuxBSz69k6hYNR8D6sonyMyB-ZD_cYr1YhBMHYtk2ACpEqyOtG3cyzNWbu4AXHS29t2_MGvWVBB6Jxe8fV6pyPpZywsyIDANJ-ObNzalX4fQqoLX4n58aKvCCElM1OPWa7iKhApBrxbSy0nsCMCzBT0yMRev5zZ-9yX7_4c7y"/>
+</div>
+<div class="space-y-1">
+<h3 class="text-base font-medium text-on-surface">Relaxed Linen Trouser</h3>
+<p class="text-sm text-on-surface-variant">$110.00</p>
+</div>
+</div>
+<!-- Related Item 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-lg overflow-hidden mb-4 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist leather slider sandals" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCueDtAWNirtuNblCy-AFWaJ1RY19iheEMB10ozzozE5urHsVg7TmYio761FANkbPoYfEpsPXSRIpEEpAs923Gw6SwcDTAxi2in1Xm3s1d4nCAaLq_IDW5DD79Ii4iPN2Vh-yHs3f3idinZ_opMHwHsLQkWD6UewWwg2qEEuUJplTSEHi3hE7f2aiF5Y7znwid0Fj255xutkxKBzgBXI73KugSjhkjtQzVFOfFXQsjTC-nK0FWD7zmt4YtNFNHpgMwvANu5brljwk-n"/>
+</div>
+<div class="space-y-1">
+<h3 class="text-base font-medium text-on-surface">Pared-back Slider</h3>
+<p class="text-sm text-on-surface-variant">$65.00</p>
+</div>
+</div>
+<!-- Related Item 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-lg overflow-hidden mb-4 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Lightweight cotton scarf in sage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc07iN74mjPT4NcClI2A9th_MUH8c0R1NDeUHggi-fsm1c91R7ab9iL7CtcUFhAUnAXN0Xz2keS7TKNdlBsP0JIqvcJZlrQcF5J1jZoiAvzPjMgBNF4UCUyRnUGbFK5rSwUaeMA_sK5b-GOPNsG1oQ-k7A_iYX5r1xtec2gHIdUooUpSrVunGgTPh00L2u5WqWlM5P6oeLbMv2Wrtmr0vM1YX0xLgkPzdt5J1PkiziPyo5VAERWDPoeiMfA45YUTgtIYRx6nXg-29p"/>
+</div>
+<div class="space-y-1">
+<h3 class="text-base font-medium text-on-surface">Cotton Gauze Scarf</h3>
+<p class="text-sm text-on-surface-variant">$45.00</p>
+</div>
+</div>
+<!-- Related Item 4 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-lg overflow-hidden mb-4 bg-surface-container">
+<img class="w-800 h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Handcrafted ceramic stud earrings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWZuEf8ZgIbKd1EFjcsFMJSUQJqIb_KjalwadMjiZUrEs_ufMESxX7GyK8vY29ds5G7YHYVklHAv05wrB4HmTtuBVDgK5f4vgJJ2aAqaJZ1EdV0HyZNXQtfBTZZ4Iq6wwwAjtcxPcQ0imUILq2Yh5cH7l5O8n_17v_VZdOacAarxhAXbayCRk3wFc7AmHhzXDiQ4ey9dO8P8FOaCe6HGdqTcoeReE5icQ9iV9VB7pmP8jMUWUqm38X3ALuqSK9x94L61bxAbtBszjJ"/>
+</div>
+<div class="space-y-1">
+<h3 class="text-base font-medium text-on-surface">Clay Form Earrings</h3>
+<p class="text-sm text-on-surface-variant">$38.00</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-12 py-16 grid grid-cols-1 md:grid-cols-4 gap-12 bg-surface-container-low dark:bg-stone-950 rounded-t-[3rem] mt-20">
+<div class="space-y-6">
+<div class="text-lg font-medium tracking-widest text-on-surface">Linen &amp; Loom</div>
+<p class="text-sm font-inter text-on-surface-variant leading-relaxed">
+                We believe in the longevity of style and the tactility of nature. Sustainable essentials, designed for the modern soul.
+            </p>
+</div>
+<div class="space-y-4">
+<h4 class="text-xs uppercase tracking-widest font-manrope font-bold text-primary">Shop</h4>
+<ul class="space-y-2">
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">New Arrivals</a></li>
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Best Sellers</a></li>
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Collections</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="text-xs uppercase tracking-widest font-manrope font-bold text-primary">Service</h4>
+<ul class="space-y-2">
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a></li>
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping</a></li>
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Returns</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="text-xs uppercase tracking-widest font-manrope font-bold text-primary">Legal</h4>
+<ul class="space-y-2">
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a></li>
+<li><a class="text-sm font-inter text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a></li>
+</ul>
+<div class="pt-4">
+<p class="text-sm font-inter text-on-surface-variant opacity-60">© 2024 Linen &amp; Loom. Crafted for comfort.</p>
+</div>
+</div>
+</footer>
+</body></html>
