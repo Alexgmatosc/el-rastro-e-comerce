@@ -1,0 +1,66 @@
+---
+interface Props {
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  variant?: "primary" | "outline-dark" | "outline-light";
+  size?: "md" | "lg";
+  block?: boolean;
+  className?: string;
+  disabled?: boolean;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  type = "button",
+  variant = "primary",
+  size = "md",
+  block = false,
+  className = "",
+  disabled = false,
+  ...attrs
+} = Astro.props;
+
+const variantClasses = {
+  primary: "bg-sage text-white opacity-90 hover:opacity-100",
+  "outline-dark": "border border-black/15 bg-white/65 text-ink hover:border-sage hover:text-sage",
+  "outline-light": "border border-white/40 bg-white/10 text-white hover:bg-white/20",
+};
+
+const sizeClasses = {
+  md: "h-12 px-6 text-xs",
+  lg: "h-14 px-8 text-xs",
+};
+---
+
+{href ? (
+  <a
+    href={href}
+    class:list={[
+      "inline-flex items-center justify-center rounded-md backdrop-blur-sm font-bold uppercase tracking-widest transition-all duration-200 hover:brightness-90",
+      variantClasses[variant],
+      sizeClasses[size],
+      block && "w-full",
+      className,
+    ]}
+    {...attrs}
+  >
+    <slot />
+  </a>
+) : (
+  <button
+    type={type}
+    class:list={[
+      "inline-flex items-center justify-center rounded-md backdrop-blur-sm font-bold uppercase tracking-widest transition-all duration-200 hover:brightness-90",
+      variantClasses[variant],
+      sizeClasses[size],
+      block && "w-full",
+      disabled && "opacity-60 cursor-not-allowed",
+      className,
+    ]}
+    disabled={disabled}
+    {...attrs}
+  >
+    <slot />
+  </button>
+)}

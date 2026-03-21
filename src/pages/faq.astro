@@ -1,0 +1,12 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import ProductGridSection from "../components/shared/ProductGridSection.astro";
+---
+
+<MainLayout title="Linen & Loom | FAQ">
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 space-y-6">
+    <h1 class="text-5xl md:text-7xl font-display font-light tracking-tight">Preguntas Frecuentes</h1>
+    <p class="text-base text-ink/60 leading-relaxed">FAQ temporal de la tienda. Esta ruta ya esta operativa para evitar paginas faltantes.</p>
+  </section>
+  <ProductGridSection title="Lo mas consultado" limit={4} />
+</MainLayout>

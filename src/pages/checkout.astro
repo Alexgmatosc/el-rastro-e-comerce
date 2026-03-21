@@ -1,0 +1,283 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Button from "../components/atoms/Button.astro";
+import InputField from "../components/atoms/InputField.astro";
+import SelectField from "../components/atoms/SelectField.astro";
+---
+
+<MainLayout title="Linen & Loom | Checkout">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <div class="space-y-3 mb-10">
+      <p class="text-xs font-bold uppercase tracking-[0.3em] text-sage">Checkout</p>
+      <h1 class="text-4xl md:text-6xl font-display font-light tracking-tight">Proceder al Pago</h1>
+    </div>
+
+    <div id="checkout-empty" class="hidden border border-black/5 bg-cream p-8 md:p-12 space-y-4">
+      <h2 class="text-2xl font-display font-light">No hay articulos para pagar</h2>
+      <p class="text-sm text-ink/60">Anade productos a la bolsa antes de continuar.</p>
+      <Button href="/shop" variant="primary">Volver a tienda</Button>
+    </div>
+
+    <div id="checkout-content" class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16 is-hidden">
+      <form id="checkout-form" class="lg:col-span-2 space-y-10">
+        <div id="checkout-error" class="hidden border border-red-200 bg-red-50 p-4 text-sm text-red-700"></div>
+
+        <div class="space-y-6">
+          <h2 class="text-xl font-display font-light">Datos de contacto</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <InputField required name="name" placeholder="Nombre completo" minlength="3" autocomplete="name" />
+            <InputField required type="email" name="email" placeholder="Email" autocomplete="email" />
+            <InputField required type="tel" name="phone" placeholder="Telefono" inputmode="tel" minlength="9" maxlength="15" autocomplete="tel" />
+            <InputField required name="dni" placeholder="DNI/NIF" minlength="5" maxlength="16" />
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <h2 class="text-xl font-display font-light">Direccion de envio</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <InputField required name="address" placeholder="Direccion" className="md:col-span-2" minlength="5" autocomplete="street-address" />
+            <InputField required name="city" placeholder="Ciudad" />
+            <InputField required name="postalCode" placeholder="Codigo postal" minlength="4" maxlength="10" autocomplete="postal-code" />
+            <InputField required name="region" placeholder="Provincia" />
+            <SelectField
+              required
+              name="country"
+              placeholder="Pais"
+              options={[
+                { value: "ES", label: "Espana" },
+                { value: "PT", label: "Portugal" },
+                { value: "FR", label: "Francia" },
+              ]}
+            />
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <h2 class="text-xl font-display font-light">Pago</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <InputField required name="cardName" placeholder="Titular de la tarjeta" className="md:col-span-2" minlength="3" autocomplete="cc-name" />
+            <InputField required name="cardNumber" placeholder="Numero de tarjeta" className="md:col-span-2" minlength="13" maxlength="23" inputmode="numeric" autocomplete="cc-number" />
+            <InputField required name="cardExpiry" placeholder="MM/AA" minlength="4" maxlength="5" autocomplete="cc-exp" />
+            <InputField required name="cardCvc" placeholder="CVC" minlength="3" maxlength="4" inputmode="numeric" autocomplete="cc-csc" />
+          </div>
+        </div>
+
+        <Button type="submit" size="lg" variant="primary" className="w-full md:w-auto">
+          Confirmar Pedido
+        </Button>
+        <p id="checkout-feedback" class="hidden text-xs uppercase tracking-widest text-sage">Pedido confirmado. Gracias por tu compra.</p>
+      </form>
+
+      <aside class="bg-cream p-8 h-fit space-y-8">
+        <h2 class="text-xl font-display font-light">Tu pedido</h2>
+        <div id="checkout-items" class="space-y-4"></div>
+        <div class="space-y-4 text-sm border-t border-black/10 pt-4">
+          <div class="flex justify-between"><span class="text-ink/60">Subtotal</span><span id="checkout-subtotal" class="font-bold">$0.00</span></div>
+          <div class="flex justify-between"><span class="text-ink/60">Envio</span><span id="checkout-shipping" class="font-bold">$0.00</span></div>
+          <div class="flex justify-between pt-3 border-t border-black/10"><span class="text-xs uppercase tracking-widest font-bold">Total</span><span id="checkout-total" class="text-xl font-display">$0.00</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  import { clearCart, getCart } from "../scripts/cart-storage";
+
+  const emptyEl = document.querySelector<HTMLElement>("#checkout-empty");
+  const contentEl = document.querySelector<HTMLElement>("#checkout-content");
+  const itemsEl = document.querySelector<HTMLElement>("#checkout-items");
+  const subtotalEl = document.querySelector<HTMLElement>("#checkout-subtotal");
+  const shippingEl = document.querySelector<HTMLElement>("#checkout-shipping");
+  const totalEl = document.querySelector<HTMLElement>("#checkout-total");
+  const formEl = document.querySelector<HTMLFormElement>("#checkout-form");
+  const feedbackEl = document.querySelector<HTMLElement>("#checkout-feedback");
+  const errorEl = document.querySelector<HTMLElement>("#checkout-error");
+
+  function clean(value: FormDataEntryValue | null) {
+    return String(value || "").trim();
+  }
+
+  function isValidEmail(value: string) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  function isValidPhone(value: string) {
+    const digits = value.replace(/\D/g, "");
+    return digits.length >= 9 && digits.length <= 15;
+  }
+
+  function luhnCheck(cardNumber: string) {
+    const digits = cardNumber.replace(/\D/g, "");
+    if (digits.length < 13 || digits.length > 19) return false;
+
+    let sum = 0;
+    let shouldDouble = false;
+
+    for (let i = digits.length - 1; i >= 0; i--) {
+      let digit = Number(digits[i]);
+      if (shouldDouble) {
+        digit *= 2;
+        if (digit > 9) digit -= 9;
+      }
+      sum += digit;
+      shouldDouble = !shouldDouble;
+    }
+
+    return sum % 10 === 0;
+  }
+
+  function isValidExpiry(value: string) {
+    const match = value.match(/^(\d{2})\/(\d{2})$/);
+    if (!match) return false;
+
+    const month = Number(match[1]);
+    const year = Number(`20${match[2]}`);
+    if (month < 1 || month > 12) return false;
+
+    const now = new Date();
+    const expiry = new Date(year, month, 0, 23, 59, 59);
+    return expiry >= now;
+  }
+
+  function setError(messages: string[]) {
+    if (!errorEl) return;
+    if (!messages.length) {
+      errorEl.classList.add("hidden");
+      errorEl.innerHTML = "";
+      return;
+    }
+
+    errorEl.classList.remove("hidden");
+    errorEl.innerHTML = `<p class=\"font-bold mb-1\">Revisa estos campos:</p><ul class=\"list-disc pl-5\">${messages
+      .map((msg) => `<li>${msg}</li>`)
+      .join("")}</ul>`;
+  }
+
+  function money(value: number) {
+    return `$${value.toFixed(2)}`;
+  }
+
+  function renderCheckout() {
+    const cart = getCart();
+
+    if (!emptyEl || !contentEl || !itemsEl || !subtotalEl || !shippingEl || !totalEl) return;
+
+    if (!cart.length) {
+      emptyEl.classList.remove("hidden");
+      contentEl.classList.add("is-hidden");
+      return;
+    }
+
+    emptyEl.classList.add("hidden");
+    contentEl.classList.remove("is-hidden");
+
+    itemsEl.innerHTML = cart
+      .map(
+        (item) => `
+          <article class="flex items-start gap-3 pb-4 border-b border-black/5">
+            <img src="${item.image}" alt="${item.name}" class="w-14 h-20 object-cover bg-white" referrerpolicy="no-referrer" />
+            <div class="flex-1 space-y-1">
+              <h3 class="text-sm font-medium">${item.name}</h3>
+              <p class="text-[10px] uppercase tracking-widest text-ink/40">${item.selectedColor} / ${item.selectedSize}</p>
+              <p class="text-[10px] uppercase tracking-widest text-ink/40">Cantidad: ${item.quantity}</p>
+            </div>
+            <p class="text-sm font-bold">${money(item.price * item.quantity)}</p>
+          </article>
+        `,
+      )
+      .join("");
+
+    const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+    const shipping = subtotal > 150 ? 0 : 15;
+    const total = subtotal + shipping;
+
+    subtotalEl.textContent = money(subtotal);
+    shippingEl.textContent = shipping === 0 ? "Gratis" : money(shipping);
+    totalEl.textContent = money(total);
+  }
+
+  formEl?.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const cart = getCart();
+    if (!cart.length) {
+      setError(["Tu carrito esta vacio."]);
+      return;
+    }
+
+    const formData = new FormData(formEl);
+    const name = clean(formData.get("name"));
+    const email = clean(formData.get("email"));
+    const phone = clean(formData.get("phone"));
+    const dni = clean(formData.get("dni"));
+    const address = clean(formData.get("address"));
+    const city = clean(formData.get("city"));
+    const postalCode = clean(formData.get("postalCode"));
+    const region = clean(formData.get("region"));
+    const country = clean(formData.get("country"));
+    const cardName = clean(formData.get("cardName"));
+    const cardNumber = clean(formData.get("cardNumber"));
+    const cardExpiry = clean(formData.get("cardExpiry"));
+    const cardCvc = clean(formData.get("cardCvc"));
+
+    const errors: string[] = [];
+
+    if (name.length < 3) errors.push("Nombre completo: minimo 3 caracteres.");
+    if (!isValidEmail(email)) errors.push("Email invalido.");
+    if (!isValidPhone(phone)) errors.push("Telefono invalido.");
+    if (dni.length < 5) errors.push("DNI/NIF invalido.");
+    if (address.length < 5) errors.push("Direccion demasiado corta.");
+    if (city.length < 2) errors.push("Ciudad invalida.");
+    if (postalCode.length < 4) errors.push("Codigo postal invalido.");
+    if (region.length < 2) errors.push("Provincia invalida.");
+    if (!country) errors.push("Selecciona un pais.");
+    if (cardName.length < 3) errors.push("Titular de tarjeta invalido.");
+    if (!luhnCheck(cardNumber)) errors.push("Numero de tarjeta invalido.");
+    if (!isValidExpiry(cardExpiry)) errors.push("Fecha de caducidad invalida o vencida.");
+    if (!/^\d{3,4}$/.test(cardCvc)) errors.push("CVC invalido.");
+
+    if (errors.length) {
+      setError(errors);
+      return;
+    }
+
+    setError([]);
+
+    const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+    const shipping = subtotal > 150 ? 0 : 15;
+    const total = subtotal + shipping;
+
+    const orderId = `LR-${Date.now().toString().slice(-8)}`;
+    const order = {
+      id: orderId,
+      createdAt: new Date().toISOString(),
+      customer: { name, email },
+      shippingAddress: { address, city, postalCode, region, country },
+      items: cart,
+      subtotal,
+      shipping,
+      total,
+    };
+
+    window.localStorage.setItem("el-rastro-last-order-v1", JSON.stringify(order));
+    clearCart();
+
+    if (feedbackEl) {
+      feedbackEl.classList.remove("hidden");
+    }
+    window.setTimeout(() => {
+      window.location.href = "/order/success";
+    }, 1200);
+  });
+
+  renderCheckout();
+  window.addEventListener("cart:updated", renderCheckout);
+  window.addEventListener("storage", renderCheckout);
+</script>
+
+<style>
+  .is-hidden {
+    display: none;
+  }
+</style>

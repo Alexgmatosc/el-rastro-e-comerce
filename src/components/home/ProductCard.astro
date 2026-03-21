@@ -1,11 +1,5 @@
 ---
-interface Product {
-  id: string;
-  name: string;
-  price: number;
-  category: string;
-  image: string;
-}
+import type { Product } from "../../types/product";
 
 interface Props {
   product: Product;
@@ -14,26 +8,26 @@ interface Props {
 const { product } = Astro.props;
 ---
 
-<article class="group relative space-y-4">
-  <div class="aspect-3/4 overflow-hidden bg-cream relative">
-    <img
-      src={product.image}
-      alt={product.name}
-      class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
-      referrerpolicy="no-referrer"
-    />
-    <div class="absolute top-4 left-4 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-ink">
-      Nuevo
+<a href={`/product/${product.id}`} class="group relative space-y-4 block">
+  <article>
+    <div class="aspect-3/4 overflow-hidden bg-cream relative">
+      <img
+        src={product.image}
+        alt={product.name}
+        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+        referrerpolicy="no-referrer"
+      />
+      <div class="absolute top-4 left-4 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-ink">
+        Nuevo
+      </div>
     </div>
-  </div>
 
-  <div class="space-y-1">
-    <div class="flex justify-between items-start gap-3">
-      <h3 class="text-sm font-medium text-ink/80 group-hover:text-sage transition-colors">
-        <a href={`/product/${product.id}`}>{product.name}</a>
-      </h3>
-      <span class="text-sm font-bold text-ink">${product.price.toFixed(2)}</span>
+    <div class="space-y-1 pt-4">
+      <div class="flex justify-between items-start gap-3">
+        <h3 class="text-sm font-medium text-ink/80 group-hover:text-sage transition-colors">{product.name}</h3>
+        <span class="text-sm font-bold text-ink">${product.price.toFixed(2)}</span>
+      </div>
+      <p class="text-xs text-ink/40 uppercase tracking-widest">{product.category}</p>
     </div>
-    <p class="text-xs text-ink/40 uppercase tracking-widest">{product.category}</p>
-  </div>
-</article>
+  </article>
+</a>

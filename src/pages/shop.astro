@@ -1,0 +1,146 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import ProductCard from "../components/home/ProductCard.astro";
+import { PRODUCTS } from "../data/products";
+
+const categories = [...new Set(PRODUCTS.map((product) => product.category))].sort();
+const sizes = [...new Set(PRODUCTS.flatMap((product) => product.sizes))].sort();
+const colors = [...new Set(PRODUCTS.flatMap((product) => product.colors))].sort();
+---
+
+<MainLayout title="Linen & Loom | Tienda">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 space-y-10">
+    <div class="flex flex-col md:flex-row justify-between gap-6 md:items-end">
+      <div class="space-y-3">
+        <span class="text-xs font-bold uppercase tracking-[0.3em] text-sage">Catalogo</span>
+        <h1 class="text-5xl md:text-7xl font-display font-light tracking-tight leading-tight">Tienda</h1>
+      </div>
+      <p class="text-sm text-ink/40 uppercase tracking-widest"><span id="result-count">{PRODUCTS.length}</span> Productos</p>
+    </div>
+
+    <div class="border border-black/5 bg-cream p-4 md:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+      <label class="block">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-ink/40">Buscar</span>
+        <input id="filter-search" type="text" placeholder="Nombre o descripcion" class="mt-2 w-full h-11 border border-black/10 bg-white px-3 text-sm focus:outline-none focus:border-sage" />
+      </label>
+
+      <label class="block">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-ink/40">Categoria</span>
+        <select id="filter-category" class="mt-2 w-full h-11 border border-black/10 bg-white px-3 text-sm focus:outline-none focus:border-sage">
+          <option value="">Todas</option>
+          {categories.map((category) => <option value={category}>{category}</option>)}
+        </select>
+      </label>
+
+      <label class="block">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-ink/40">Talla</span>
+        <select id="filter-size" class="mt-2 w-full h-11 border border-black/10 bg-white px-3 text-sm focus:outline-none focus:border-sage">
+          <option value="">Todas</option>
+          {sizes.map((size) => <option value={size}>{size}</option>)}
+        </select>
+      </label>
+
+      <label class="block">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-ink/40">Color</span>
+        <select id="filter-color" class="mt-2 w-full h-11 border border-black/10 bg-white px-3 text-sm focus:outline-none focus:border-sage">
+          <option value="">Todos</option>
+          {colors.map((color) => <option value={color}>{color}</option>)}
+        </select>
+      </label>
+
+      <label class="block">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-ink/40">Ordenar</span>
+        <select id="filter-sort" class="mt-2 w-full h-11 border border-black/10 bg-white px-3 text-sm focus:outline-none focus:border-sage">
+          <option value="featured">Destacados</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="name-asc">Nombre: A-Z</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 md:pb-24">
+    <p id="no-results" class="hidden mb-8 text-sm text-ink/60">No hay productos con esos filtros. Prueba otra combinacion.</p>
+    <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14">
+      {PRODUCTS.map((product) => (
+        <div
+          class="js-product"
+          data-name={product.name.toLowerCase()}
+          data-description={product.description.toLowerCase()}
+          data-category={product.category}
+          data-sizes={product.sizes.join("|")}
+          data-colors={product.colors.join("|")}
+          data-price={product.price}
+          data-index={PRODUCTS.indexOf(product)}
+        >
+          <ProductCard product={product} />
+        </div>
+      ))}
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  const searchInput = document.querySelector<HTMLInputElement>("#filter-search");
+  const categorySelect = document.querySelector<HTMLSelectElement>("#filter-category");
+  const sizeSelect = document.querySelector<HTMLSelectElement>("#filter-size");
+  const colorSelect = document.querySelector<HTMLSelectElement>("#filter-color");
+  const sortSelect = document.querySelector<HTMLSelectElement>("#filter-sort");
+  const resultCount = document.querySelector<HTMLElement>("#result-count");
+  const noResults = document.querySelector<HTMLElement>("#no-results");
+  const grid = document.querySelector<HTMLElement>("#shop-grid");
+
+  const cards = Array.from(document.querySelectorAll<HTMLElement>(".js-product"));
+
+  function applyFilters() {
+    const search = (searchInput?.value || "").trim().toLowerCase();
+    const category = categorySelect?.value || "";
+    const size = sizeSelect?.value || "";
+    const color = colorSelect?.value || "";
+    const sort = sortSelect?.value || "featured";
+
+    const visible = cards.filter((card) => {
+      const name = card.dataset.name || "";
+      const description = card.dataset.description || "";
+      const cardCategory = card.dataset.category || "";
+      const cardSizes = (card.dataset.sizes || "").split("|");
+      const cardColors = (card.dataset.colors || "").split("|");
+
+      const matchesSearch = !search || name.includes(search) || description.includes(search);
+      const matchesCategory = !category || cardCategory === category;
+      const matchesSize = !size || cardSizes.includes(size);
+      const matchesColor = !color || cardColors.includes(color);
+
+      const isVisible = matchesSearch && matchesCategory && matchesSize && matchesColor;
+      card.classList.toggle("hidden", !isVisible);
+      return isVisible;
+    });
+
+    const sorted = [...visible].sort((a, b) => {
+      const priceA = Number(a.dataset.price || 0);
+      const priceB = Number(b.dataset.price || 0);
+      const indexA = Number(a.dataset.index || 0);
+      const indexB = Number(b.dataset.index || 0);
+      const nameA = a.dataset.name || "";
+      const nameB = b.dataset.name || "";
+
+      if (sort === "price-asc") return priceA - priceB;
+      if (sort === "price-desc") return priceB - priceA;
+      if (sort === "name-asc") return nameA.localeCompare(nameB);
+      return indexA - indexB;
+    });
+
+    sorted.forEach((card) => grid?.appendChild(card));
+
+    if (resultCount) resultCount.textContent = String(visible.length);
+    if (noResults) noResults.classList.toggle("hidden", visible.length > 0);
+  }
+
+  [searchInput, categorySelect, sizeSelect, colorSelect, sortSelect].forEach((el) => {
+    el?.addEventListener("input", applyFilters);
+    el?.addEventListener("change", applyFilters);
+  });
+
+  applyFilters();
+</script>

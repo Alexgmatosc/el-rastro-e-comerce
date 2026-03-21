@@ -1,6 +1,7 @@
 ---
 interface CollectionItem {
   slug: string;
+  href?: string;
   title: string;
   subtitle: string;
   description: string;
@@ -17,7 +18,7 @@ const { item } = Astro.props;
 ---
 
 <article class="group border border-black/5 bg-white overflow-hidden">
-  <a href={`/collections/${item.slug}`} class="block">
+  <a href={item.href ?? `/collections/${item.slug}`} class="block">
     <div class="relative aspect-4/5 overflow-hidden bg-cream">
       <img
         src={item.image}

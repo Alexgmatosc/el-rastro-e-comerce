@@ -1,0 +1,32 @@
+---
+interface Option {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  name: string;
+  options: Option[];
+  placeholder?: string;
+  required?: boolean;
+  className?: string;
+  [key: string]: unknown;
+}
+
+const { name, options, placeholder = "Selecciona", required = false, className = "", ...attrs } = Astro.props;
+---
+
+<select
+  name={name}
+  required={required}
+  class:list={[
+    "h-12 border border-black/10 px-4 text-sm bg-white focus:outline-none focus:border-sage",
+    className,
+  ]}
+  {...attrs}
+>
+  <option value="">{placeholder}</option>
+  {options.map((option) => (
+    <option value={option.value}>{option.label}</option>
+  ))}
+</select>

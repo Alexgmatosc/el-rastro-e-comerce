@@ -1,0 +1,118 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Button from "../../components/atoms/Button.astro";
+---
+
+<MainLayout title="Linen & Loom | Pedido confirmado">
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 space-y-8">
+    <p class="text-xs font-bold uppercase tracking-[0.3em] text-sage">Pedido confirmado</p>
+    <h1 class="text-4xl md:text-6xl font-display font-light tracking-tight">Gracias por tu compra</h1>
+
+    <div id="order-missing" class="hidden border border-black/5 bg-cream p-8 space-y-4">
+      <p class="text-sm text-ink/60">No encontramos un pedido reciente en esta sesion.</p>
+      <Button href="/shop" variant="primary">Ir a tienda</Button>
+    </div>
+
+    <div id="order-content" class="hidden space-y-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-cream p-6 border border-black/5">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-ink/40">Numero de pedido</p>
+          <p id="order-id" class="text-lg font-bold">-</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-ink/40">Fecha</p>
+          <p id="order-date" class="text-sm">-</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-ink/40">Cliente</p>
+          <p id="order-customer" class="text-sm">-</p>
+        </div>
+      </div>
+
+      <div class="border border-black/5 p-6 space-y-4">
+        <h2 class="text-2xl font-display font-light">Resumen</h2>
+        <div id="order-items" class="space-y-3"></div>
+        <div class="pt-4 border-t border-black/10 space-y-2 text-sm">
+          <div class="flex justify-between"><span class="text-ink/60">Subtotal</span><span id="order-subtotal" class="font-bold">$0.00</span></div>
+          <div class="flex justify-between"><span class="text-ink/60">Envio</span><span id="order-shipping" class="font-bold">$0.00</span></div>
+          <div class="flex justify-between pt-3 border-t border-black/10"><span class="text-xs uppercase tracking-widest font-bold">Total</span><span id="order-total" class="text-lg font-display">$0.00</span></div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <Button href="/shop" variant="primary">Seguir comprando</Button>
+        <Button href="/account" variant="outline-dark">Ir a mi cuenta</Button>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  const ORDER_KEY = "el-rastro-last-order-v1";
+
+  const missingEl = document.querySelector<HTMLElement>("#order-missing");
+  const contentEl = document.querySelector<HTMLElement>("#order-content");
+  const orderIdEl = document.querySelector<HTMLElement>("#order-id");
+  const orderDateEl = document.querySelector<HTMLElement>("#order-date");
+  const orderCustomerEl = document.querySelector<HTMLElement>("#order-customer");
+  const orderItemsEl = document.querySelector<HTMLElement>("#order-items");
+  const subtotalEl = document.querySelector<HTMLElement>("#order-subtotal");
+  const shippingEl = document.querySelector<HTMLElement>("#order-shipping");
+  const totalEl = document.querySelector<HTMLElement>("#order-total");
+
+  function money(value: number) {
+    return `$${value.toFixed(2)}`;
+  }
+
+  function parseOrder() {
+    try {
+      const raw = window.localStorage.getItem(ORDER_KEY);
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  }
+
+  function renderOrder() {
+    const order = parseOrder();
+
+    if (!order || !Array.isArray(order.items) || !order.items.length) {
+      missingEl?.classList.remove("hidden");
+      contentEl?.classList.add("hidden");
+      return;
+    }
+
+    missingEl?.classList.add("hidden");
+    contentEl?.classList.remove("hidden");
+
+    if (orderIdEl) orderIdEl.textContent = order.id || "-";
+    if (orderDateEl) {
+      const date = order.createdAt ? new Date(order.createdAt) : new Date();
+      orderDateEl.textContent = date.toLocaleString("es-ES");
+    }
+    if (orderCustomerEl) orderCustomerEl.textContent = order.customer?.name || "-";
+
+    if (orderItemsEl) {
+      orderItemsEl.innerHTML = order.items
+        .map(
+          (item: any) => `
+            <article class=\"flex items-center justify-between gap-4 pb-3 border-b border-black/5\">
+              <div>
+                <p class=\"text-sm font-medium\">${item.name}</p>
+                <p class=\"text-[10px] uppercase tracking-widest text-ink/40\">${item.selectedColor} / ${item.selectedSize} x${item.quantity}</p>
+              </div>
+              <p class=\"text-sm font-bold\">${money(item.price * item.quantity)}</p>
+            </article>
+          `,
+        )
+        .join("");
+    }
+
+    if (subtotalEl) subtotalEl.textContent = money(Number(order.subtotal || 0));
+    if (shippingEl) shippingEl.textContent = Number(order.shipping || 0) === 0 ? "Gratis" : money(Number(order.shipping || 0));
+    if (totalEl) totalEl.textContent = money(Number(order.total || 0));
+  }
+
+  renderOrder();
+</script>

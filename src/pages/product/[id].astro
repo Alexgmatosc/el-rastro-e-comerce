@@ -1,0 +1,220 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { PRODUCTS } from "../../data/products";
+import Button from "../../components/atoms/Button.astro";
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({
+    params: { id: product.id },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+
+const colorMap: Record<string, string> = {
+  Sage: "#94A187",
+  Sand: "#D9C5B2",
+  Cream: "#F5F2ED",
+  White: "#F8F8F8",
+  Navy: "#1E2C44",
+  Black: "#111111",
+};
+
+const displayColor = product.colors[0];
+const displaySize = product.sizes[0];
+const gallery = product.galleryImages?.length ? product.galleryImages : [product.image];
+---
+
+<MainLayout title={`Linen & Loom | ${product.name}`}>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <nav class="flex items-center gap-2 text-[10px] uppercase tracking-widest text-ink/40 mb-10">
+      <a href="/" class="hover:text-sage transition-colors">Inicio</a>
+      <span>/</span>
+      <a href="/collections" class="hover:text-sage transition-colors">Colecciones</a>
+      <span>/</span>
+      <span class="text-ink">{product.name}</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+      <div class="space-y-6">
+        <div class="aspect-3/4 bg-cream overflow-hidden">
+          <img
+            src={gallery[0]}
+            alt={product.name}
+            class="w-full h-full object-cover"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        {gallery.length > 1 && (
+          <div class="grid grid-cols-2 gap-4">
+            {gallery.slice(1, 3).map((image, index) => (
+              <div class="aspect-3/4 bg-cream overflow-hidden">
+                <img src={image} alt={`${product.name} vista ${index + 2}`} class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div class="space-y-8">
+        <div class="space-y-3">
+          <p class="text-xs font-bold uppercase tracking-[0.25em] text-sage">{product.category}</p>
+          <h1 class="text-4xl md:text-5xl font-display font-light tracking-tight leading-tight">{product.name}</h1>
+          <p class="text-2xl font-medium text-ink">${product.price.toFixed(2)}</p>
+        </div>
+
+        <p class="text-sm text-ink/60 leading-relaxed">{product.description}</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-y border-black/5 py-5">
+          <div class="space-y-1">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-ink/40">Composicion</p>
+            <p class="text-xs text-ink/80 leading-relaxed">{product.composition}</p>
+          </div>
+          <div class="space-y-1">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-ink/40">Fit</p>
+            <p class="text-xs text-ink/80 leading-relaxed">{product.fit}</p>
+          </div>
+          <div class="space-y-1">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-ink/40">Cuidado</p>
+            <p class="text-xs text-ink/80 leading-relaxed">{product.care}</p>
+          </div>
+        </div>
+
+        <div class="space-y-4" data-color-group>
+          <p class="text-xs font-bold uppercase tracking-widest">
+            Color: <span id="selected-color" class="text-ink/40">{displayColor}</span>
+          </p>
+          <div class="flex flex-wrap gap-3">
+            {product.colors.map((color, index) => (
+              <button
+                type="button"
+                data-color={color}
+                class={`js-color-btn w-10 h-10 rounded-full border p-1 hover:border-sage transition-colors ${
+                  index === 0 ? "border-sage" : "border-black/10"
+                }`}
+                title={color}
+                aria-label={`Color ${color}`}
+                aria-pressed={index === 0 ? "true" : "false"}
+              >
+                <span
+                  class="block w-full h-full rounded-full"
+                  style={`background-color: ${colorMap[color] ?? color.toLowerCase()};`}
+                ></span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="space-y-4" data-size-group>
+          <p class="text-xs font-bold uppercase tracking-widest">
+            Talla: <span id="selected-size" class="text-ink/40">{displaySize}</span>
+          </p>
+          <div class="flex flex-wrap gap-3">
+            {product.sizes.map((size, index) => (
+              <button
+                type="button"
+                data-size={size}
+                aria-pressed={index === 0 ? "true" : "false"}
+                class:list={[
+                  "js-size-btn min-w-14 h-11 px-4 text-xs font-bold uppercase tracking-widest border transition-colors",
+                  index === 0
+                    ? "bg-ink text-white border-ink"
+                    : "bg-white text-ink border-black/10 hover:border-sage",
+                ]}
+              >
+                {size}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row gap-4">
+          <Button
+            id="add-to-cart-btn"
+            data-product-id={product.id}
+            data-product-name={product.name}
+            data-product-price={product.price}
+            data-product-image={product.image}
+            size="lg"
+            variant="primary"
+          >
+            Anadir a la Bolsa
+          </Button>
+          <Button href="/collections" size="lg" variant="outline-dark">
+            Volver a colecciones
+          </Button>
+        </div>
+        <p id="cart-feedback" class="text-xs uppercase tracking-widest text-sage hidden">Articulo anadido a la bolsa</p>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  import { addToCart } from "../../scripts/cart-storage";
+
+  const colorButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".js-color-btn"));
+  const sizeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".js-size-btn"));
+  const selectedColorEl = document.querySelector<HTMLElement>("#selected-color");
+  const selectedSizeEl = document.querySelector<HTMLElement>("#selected-size");
+  const addButton = document.querySelector<HTMLButtonElement>("#add-to-cart-btn");
+  const feedback = document.querySelector<HTMLElement>("#cart-feedback");
+
+  let selectedColor = selectedColorEl?.textContent?.trim() || "";
+  let selectedSize = selectedSizeEl?.textContent?.trim() || "";
+
+  colorButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedColor = button.dataset.color || selectedColor;
+      if (selectedColorEl) selectedColorEl.textContent = selectedColor;
+      colorButtons.forEach((item) => {
+        const isActive = item === button;
+        item.setAttribute("aria-pressed", isActive ? "true" : "false");
+        item.classList.toggle("border-sage", isActive);
+        item.classList.toggle("border-black/10", !isActive);
+      });
+    });
+  });
+
+  sizeButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedSize = button.dataset.size || selectedSize;
+      if (selectedSizeEl) selectedSizeEl.textContent = selectedSize;
+      sizeButtons.forEach((item) => {
+        const isActive = item === button;
+        item.setAttribute("aria-pressed", isActive ? "true" : "false");
+        item.classList.toggle("bg-ink", isActive);
+        item.classList.toggle("text-white", isActive);
+        item.classList.toggle("border-ink", isActive);
+        item.classList.toggle("bg-white", !isActive);
+        item.classList.toggle("text-ink", !isActive);
+        item.classList.toggle("border-black/10", !isActive);
+      });
+    });
+  });
+
+  addButton?.addEventListener("click", () => {
+    const id = addButton.dataset.productId;
+    const name = addButton.dataset.productName;
+    const image = addButton.dataset.productImage;
+    const price = Number(addButton.dataset.productPrice || 0);
+
+    if (!id || !name || !image) return;
+
+    addToCart({
+      id,
+      name,
+      image,
+      price,
+      selectedColor,
+      selectedSize,
+      quantity: 1,
+    });
+
+    if (feedback) {
+      feedback.classList.remove("hidden");
+      window.setTimeout(() => feedback.classList.add("hidden"), 1800);
+    }
+  });
+</script>

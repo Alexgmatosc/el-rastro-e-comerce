@@ -1,0 +1,13 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import ProductGridSection from "../components/shared/ProductGridSection.astro";
+---
+
+<MainLayout title="Linen & Loom | Cuenta">
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 space-y-6">
+    <p class="text-xs font-bold uppercase tracking-[0.3em] text-sage">Cuenta</p>
+    <h1 class="text-5xl md:text-7xl font-display font-light tracking-tight">Tu perfil</h1>
+    <p class="text-base text-ink/60 leading-relaxed">Zona de cuenta en construccion. Por ahora, dejamos articulos recomendados para mantener el flujo de compra.</p>
+  </section>
+  <ProductGridSection title="Recomendados para ti" limit={8} />
+</MainLayout>

@@ -1,0 +1,24 @@
+---
+interface Props {
+  name: string;
+  type?: string;
+  placeholder?: string;
+  required?: boolean;
+  className?: string;
+  [key: string]: unknown;
+}
+
+const { name, type = "text", placeholder = "", required = false, className = "", ...attrs } = Astro.props;
+---
+
+<input
+  name={name}
+  type={type}
+  placeholder={placeholder}
+  required={required}
+  class:list={[
+    "h-12 border border-black/10 px-4 text-sm bg-white focus:outline-none focus:border-sage",
+    className,
+  ]}
+  {...attrs}
+/>
