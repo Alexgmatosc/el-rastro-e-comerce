@@ -82,7 +82,8 @@ import SelectField from "../components/atoms/SelectField.astro";
 </MainLayout>
 
 <script>
-  import { clearCart, getCart } from "../scripts/cart-storage";
+  import { clearCart, getCart } from "../modules/cart/state/cart-storage";
+  import { cleanValue, validateCheckout } from "../modules/checkout/validation/checkout-validation";
 
   const emptyEl = document.querySelector<HTMLElement>("#checkout-empty");
   const contentEl = document.querySelector<HTMLElement>("#checkout-content");
@@ -93,52 +94,6 @@ import SelectField from "../components/atoms/SelectField.astro";
   const formEl = document.querySelector<HTMLFormElement>("#checkout-form");
   const feedbackEl = document.querySelector<HTMLElement>("#checkout-feedback");
   const errorEl = document.querySelector<HTMLElement>("#checkout-error");
-
-  function clean(value: FormDataEntryValue | null) {
-    return String(value || "").trim();
-  }
-
-  function isValidEmail(value: string) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-  }
-
-  function isValidPhone(value: string) {
-    const digits = value.replace(/\D/g, "");
-    return digits.length >= 9 && digits.length <= 15;
-  }
-
-  function luhnCheck(cardNumber: string) {
-    const digits = cardNumber.replace(/\D/g, "");
-    if (digits.length < 13 || digits.length > 19) return false;
-
-    let sum = 0;
-    let shouldDouble = false;
-
-    for (let i = digits.length - 1; i >= 0; i--) {
-      let digit = Number(digits[i]);
-      if (shouldDouble) {
-        digit *= 2;
-        if (digit > 9) digit -= 9;
-      }
-      sum += digit;
-      shouldDouble = !shouldDouble;
-    }
-
-    return sum % 10 === 0;
-  }
-
-  function isValidExpiry(value: string) {
-    const match = value.match(/^(\d{2})\/(\d{2})$/);
-    if (!match) return false;
-
-    const month = Number(match[1]);
-    const year = Number(`20${match[2]}`);
-    if (month < 1 || month > 12) return false;
-
-    const now = new Date();
-    const expiry = new Date(year, month, 0, 23, 59, 59);
-    return expiry >= now;
-  }
 
   function setError(messages: string[]) {
     if (!errorEl) return;
@@ -207,35 +162,35 @@ import SelectField from "../components/atoms/SelectField.astro";
     }
 
     const formData = new FormData(formEl);
-    const name = clean(formData.get("name"));
-    const email = clean(formData.get("email"));
-    const phone = clean(formData.get("phone"));
-    const dni = clean(formData.get("dni"));
-    const address = clean(formData.get("address"));
-    const city = clean(formData.get("city"));
-    const postalCode = clean(formData.get("postalCode"));
-    const region = clean(formData.get("region"));
-    const country = clean(formData.get("country"));
-    const cardName = clean(formData.get("cardName"));
-    const cardNumber = clean(formData.get("cardNumber"));
-    const cardExpiry = clean(formData.get("cardExpiry"));
-    const cardCvc = clean(formData.get("cardCvc"));
+    const name = cleanValue(formData.get("name"));
+    const email = cleanValue(formData.get("email"));
+    const phone = cleanValue(formData.get("phone"));
+    const dni = cleanValue(formData.get("dni"));
+    const address = cleanValue(formData.get("address"));
+    const city = cleanValue(formData.get("city"));
+    const postalCode = cleanValue(formData.get("postalCode"));
+    const region = cleanValue(formData.get("region"));
+    const country = cleanValue(formData.get("country"));
+    const cardName = cleanValue(formData.get("cardName"));
+    const cardNumber = cleanValue(formData.get("cardNumber"));
+    const cardExpiry = cleanValue(formData.get("cardExpiry"));
+    const cardCvc = cleanValue(formData.get("cardCvc"));
 
-    const errors: string[] = [];
-
-    if (name.length < 3) errors.push("Nombre completo: minimo 3 caracteres.");
-    if (!isValidEmail(email)) errors.push("Email invalido.");
-    if (!isValidPhone(phone)) errors.push("Telefono invalido.");
-    if (dni.length < 5) errors.push("DNI/NIF invalido.");
-    if (address.length < 5) errors.push("Direccion demasiado corta.");
-    if (city.length < 2) errors.push("Ciudad invalida.");
-    if (postalCode.length < 4) errors.push("Codigo postal invalido.");
-    if (region.length < 2) errors.push("Provincia invalida.");
-    if (!country) errors.push("Selecciona un pais.");
-    if (cardName.length < 3) errors.push("Titular de tarjeta invalido.");
-    if (!luhnCheck(cardNumber)) errors.push("Numero de tarjeta invalido.");
-    if (!isValidExpiry(cardExpiry)) errors.push("Fecha de caducidad invalida o vencida.");
-    if (!/^\d{3,4}$/.test(cardCvc)) errors.push("CVC invalido.");
+    const errors = validateCheckout({
+      name,
+      email,
+      phone,
+      dni,
+      address,
+      city,
+      postalCode,
+      region,
+      country,
+      cardName,
+      cardNumber,
+      cardExpiry,
+      cardCvc,
+    });
 
     if (errors.length) {
       setError(errors);

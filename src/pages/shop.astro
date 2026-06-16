@@ -2,10 +2,9 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import ProductCard from "../components/home/ProductCard.astro";
 import { PRODUCTS } from "../data/products";
+import { getCatalogFacets } from "../modules/catalog/utils/catalog";
 
-const categories = [...new Set(PRODUCTS.map((product) => product.category))].sort();
-const sizes = [...new Set(PRODUCTS.flatMap((product) => product.sizes))].sort();
-const colors = [...new Set(PRODUCTS.flatMap((product) => product.colors))].sort();
+const { categories, sizes, colors } = getCatalogFacets(PRODUCTS);
 ---
 
 <MainLayout title="Linen & Loom | Tienda">

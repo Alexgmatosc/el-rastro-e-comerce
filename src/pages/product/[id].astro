@@ -152,7 +152,7 @@ const gallery = product.galleryImages?.length ? product.galleryImages : [product
 </MainLayout>
 
 <script>
-  import { addToCart } from "../../scripts/cart-storage";
+  import { addToCart } from "../../modules/cart/state/cart-storage";
 
   const colorButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".js-color-btn"));
   const sizeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".js-size-btn"));

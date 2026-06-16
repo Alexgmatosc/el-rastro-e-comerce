@@ -3,16 +3,9 @@ import MainLayout from "../layouts/MainLayout.astro";
 import CollectionHero from "../components/collections/CollectionHero.astro";
 import CollectionCard from "../components/collections/CollectionCard.astro";
 import { PRODUCTS } from "../data/products";
+import { groupProductsByCategory } from "../modules/catalog/utils/catalog";
 
-const groupedByCategory = PRODUCTS.reduce(
-  (acc, product) => {
-    const key = product.category;
-    if (!acc[key]) acc[key] = [];
-    acc[key].push(product);
-    return acc;
-  },
-  {} as Record<string, typeof PRODUCTS>,
-);
+const groupedByCategory = groupProductsByCategory(PRODUCTS);
 
 const collections = Object.entries(groupedByCategory).map(([category, products]) => {
   const slug = category.toLowerCase();

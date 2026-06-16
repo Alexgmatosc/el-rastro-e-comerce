@@ -35,7 +35,7 @@ import Button from "../components/atoms/Button.astro";
 </MainLayout>
 
 <script>
-  import { getCart, getCartItemKey, removeFromCart, updateCartQuantity } from "../scripts/cart-storage";
+  import { getCart, getCartItemKey, removeFromCart, updateCartQuantity } from "../modules/cart/state/cart-storage";
 
   const cartEmpty = document.querySelector<HTMLElement>("#cart-empty");
   const cartContent = document.querySelector<HTMLElement>("#cart-content");
